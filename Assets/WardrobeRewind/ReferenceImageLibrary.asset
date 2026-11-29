@@ -16,4 +16,34 @@ MonoBehaviour:
   m_GuidHigh: 111460922248176784
   m_DataStore:
     m_Storage: []
-  m_Images: []
+  m_Images:
+  - m_SerializedGuid:
+      m_GuidLow: 5555423672993165703
+      m_GuidHigh: 15400906924163197867
+    m_SerializedTextureGuid:
+      m_GuidLow: 12742034308116717144
+      m_GuidHigh: 847905125746140459
+    m_Size: {x: 0.087, y: 0.129}
+    m_SpecifySize: 1
+    m_Name: Home
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5439538456466691051
+      m_GuidHigh: 4771914315576603038
+    m_SerializedTextureGuid:
+      m_GuidLow: 13331927397666003099
+      m_GuidHigh: 10999663093294883769
+    m_Size: {x: 0.087, y: 0.129}
+    m_SpecifySize: 1
+    m_Name: Hanger_Top
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5153182985442981107
+      m_GuidHigh: 10998716916734384050
+    m_SerializedTextureGuid:
+      m_GuidLow: 16979872735058089108
+      m_GuidHigh: 1177092517391438443
+    m_Size: {x: 0.087, y: 0.129}
+    m_SpecifySize: 1
+    m_Name: Occ_Mon
+    m_Texture: {fileID: 0}
