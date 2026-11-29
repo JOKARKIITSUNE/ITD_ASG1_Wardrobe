@@ -14,19 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_LayerNames:
   - Default
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Top
+  - Bottom
+  - Outer
+  - Shoes
+  - Tee
+  - LongSleeve
+  - Hoodie
+  - Jacket
+  - Jeans
+  - Shorts
+  - Skirt
+  - Sneakers
+  - Boots
   - 
   - 
   - 
