@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3531460942362448995}
   - component: {fileID: 5473096336612963977}
   - component: {fileID: 8523030691238509798}
+  - component: {fileID: 740403364791572637}
   m_Layer: 0
   m_Name: Garment_Boots
   m_TagString: Untagged
@@ -134,7 +135,19 @@ MonoBehaviour:
       m_Calls: []
   m_SelectExited:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 740403364791572637}
+        m_TargetAssemblyTypeName: SnapBackToCard, Assembly-CSharp
+        m_MethodName: ReturnToCard
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_FirstFocusEntered:
     m_PersistentCalls:
       m_Calls: []
@@ -237,6 +250,21 @@ MonoBehaviour:
   m_MinimumScaleRatio: 0.25
   m_MaximumScaleRatio: 2
   m_ScaleMultiplier: 0.25
+--- !u!114 &740403364791572637
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4364222996364381981}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90ae478d4d496f74da2a712a74cb60a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SnapBackToCard
+  grab: {fileID: 5473096336612963977}
+  waitTime: 0.2
+  glideTime: 0.15
 --- !u!1001 &8907699700164004808
 PrefabInstance:
   m_ObjectHideFlags: 0

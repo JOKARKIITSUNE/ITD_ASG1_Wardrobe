@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 539861333077107298}
   - component: {fileID: 9149046044176316660}
   - component: {fileID: 2346117270659180539}
+  - component: {fileID: 5915244291548830681}
   m_Layer: 0
   m_Name: Garment_Jeans
   m_TagString: Untagged
@@ -134,7 +135,19 @@ MonoBehaviour:
       m_Calls: []
   m_SelectExited:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5915244291548830681}
+        m_TargetAssemblyTypeName: SnapBackToCard, Assembly-CSharp
+        m_MethodName: ReturnToCard
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_FirstFocusEntered:
     m_PersistentCalls:
       m_Calls: []
@@ -237,6 +250,21 @@ MonoBehaviour:
   m_MinimumScaleRatio: 0.25
   m_MaximumScaleRatio: 2
   m_ScaleMultiplier: 0.25
+--- !u!114 &5915244291548830681
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1915238262590052911}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90ae478d4d496f74da2a712a74cb60a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SnapBackToCard
+  grab: {fileID: 9149046044176316660}
+  waitTime: 0.2
+  glideTime: 0.15
 --- !u!1001 &173225278211880047
 PrefabInstance:
   m_ObjectHideFlags: 0

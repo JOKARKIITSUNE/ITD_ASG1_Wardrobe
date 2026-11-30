@@ -57,3 +57,73 @@ MonoBehaviour:
     m_SpecifySize: 1
     m_Name: Show
     m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 4982319382187671847
+      m_GuidHigh: 5055995471552105863
+    m_SerializedTextureGuid:
+      m_GuidLow: 12115940436004310422
+      m_GuidHigh: 11202805052921262746
+    m_Size: {x: 0.087, y: 0.129}
+    m_SpecifySize: 1
+    m_Name: Hanger_Bottom
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5711469511062615239
+      m_GuidHigh: 13526181967793463688
+    m_SerializedTextureGuid:
+      m_GuidLow: 5238960839867250006
+      m_GuidHigh: 5308908506520148648
+    m_Size: {x: 0.087, y: 0.129}
+    m_SpecifySize: 1
+    m_Name: Hanger_Outer
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5041466659682521772
+      m_GuidHigh: 11974151361213731988
+    m_SerializedTextureGuid:
+      m_GuidLow: 14007454757069583034
+      m_GuidHigh: 18200423253632687737
+    m_Size: {x: 0.087, y: 0.129}
+    m_SpecifySize: 1
+    m_Name: Hanger_Shoes
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5258547068371529556
+      m_GuidHigh: 1346910586893973435
+    m_SerializedTextureGuid:
+      m_GuidLow: 1546055761511322087
+      m_GuidHigh: 17795018305885550633
+    m_Size: {x: 0.087, y: 0.129}
+    m_SpecifySize: 1
+    m_Name: Occ_Tue
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 4927188417015399692
+      m_GuidHigh: 7499803833259551416
+    m_SerializedTextureGuid:
+      m_GuidLow: 77925594030198983
+      m_GuidHigh: 7615885602065527851
+    m_Size: {x: 0.087, y: 0.129}
+    m_SpecifySize: 1
+    m_Name: Occ_Wed
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5511258643383885893
+      m_GuidHigh: 520900799906656420
+    m_SerializedTextureGuid:
+      m_GuidLow: 14930698506292158310
+      m_GuidHigh: 8711423550872345720
+    m_Size: {x: 0.087, y: 0.129}
+    m_SpecifySize: 1
+    m_Name: Occ_Thu
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5743519699596926775
+      m_GuidHigh: 4577286294138795710
+    m_SerializedTextureGuid:
+      m_GuidLow: 685831499366482219
+      m_GuidHigh: 6270561864238988123
+    m_Size: {x: 0.087, y: 0.129}
+    m_SpecifySize: 1
+    m_Name: Occ_Fri
+    m_Texture: {fileID: 0}
