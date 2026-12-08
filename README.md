@@ -46,7 +46,7 @@ The Android app ID is `DDA.ASG1.Wardrobe`. Keep it identical in **Player Setting
 
 ### Generative AI code assistance
 
-- Claude (Anthropic): `WeekProgress.cs`, `SnapBackToCard.cs` and `AuthScreen.cs` (connects the Log In / Sign Up screens to `FirebaseManager`) and `CloudSave.cs` (creates, loads and saves the player's profile, buddy coins/Style Points and Style Week progress in the Realtime Database).
+- Claude (Anthropic): `WeekProgress.cs`, `SnapBackToCard.cs` and `CloudSave.cs` (creates, loads and saves the player's profile, buddy coins/Style Points and Style Week progress in the Realtime Database; draws a random weighted event each day from the live `/occasions` pool and scores the outfit 1–3 stars against the event's tags) `OccasionCardView.cs` (the occasion card in AR: ROLL / REROLL slot-machine reveal of today's event).
 - OpenAI Codex: `FirebaseManager.cs`, `WardrobeFirebaseData.cs`, `FirebaseOccasionFeed.cs`, and `FirebaseDemoActions.cs`.
 
 ### Inspiration

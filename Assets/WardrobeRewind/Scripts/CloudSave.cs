@@ -4,8 +4,10 @@
 // profile, buddy (coins/SP/stats) and current week under users/{uid}.
 // WeekProgress calls AddRewards (Ready), SetDay (Next) and CompleteWeek.
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 
 public class CloudSave : MonoBehaviour
@@ -32,6 +34,109 @@ public class CloudSave : MonoBehaviour
 
     // The week in progress is always saved under progress/current
     private const string CurrentWeekId = "current";
+
+    // The 9 garments on the hanger cards: id (= Garment_<id>), slot, colour, tags
+    private static readonly string[,] Garments = new string[,]
+    {
+        { "Tee",        "T-shirt",     "Top",    "#6C9BEA", "Casual,Light" },
+        { "LongSleeve", "Long sleeve", "Top",    "#F4F1EC", "Casual,Warm" },
+        { "Jeans",      "Jeans",       "Bottom", "#3E6FC2", "Casual" },
+        { "Shorts",     "Shorts",      "Bottom", "#3A3550", "Light,Sporty" },
+        { "Skirt",      "Skirt",       "Bottom", "#FF9FB0", "Formal,Light" },
+        { "Hoodie",     "Hoodie",      "Outer",  "#A897FA", "Warm,Casual" },
+        { "Jacket",     "Jacket",      "Outer",  "#FFD166", "Formal,Warm" },
+        { "Sneakers",   "Sneakers",    "Shoes",  "#E5484D", "Casual,Sporty" },
+        { "Boots",      "Boots",       "Shoes",  "#2B2340", "Warm,Formal" },
+    };
+
+    private readonly Dictionary<string, WardrobeItemData> wardrobe = new Dictionary<string, WardrobeItemData>();
+
+    // ---------- Events (live from /occasions) ----------
+    [SerializeField]
+    private FirebaseOccasionFeed occasionFeed;
+
+    private List<OccasionData> occasionPool = new List<OccasionData>();
+
+    // Today's event in the Style Week (null until the pool has loaded)
+    public OccasionData TodayOccasion
+    {
+        get
+        {
+            if (Week == null || string.IsNullOrEmpty(Week.occasionId)) return null;
+            return occasionPool.Find(o => o.cardId == Week.occasionId);
+        }
+    }
+
+    private void OnEnable()
+    {
+        if (occasionFeed != null) occasionFeed.OccasionsChanged += OnOccasionsChanged;
+    }
+
+    private void OnDisable()
+    {
+        if (occasionFeed != null) occasionFeed.OccasionsChanged -= OnOccasionsChanged;
+    }
+
+    // Called whenever /occasions changes (also when edited on the web)
+    private void OnOccasionsChanged(List<OccasionData> occasions)
+    {
+        occasionPool = occasions.FindAll(o => o.active);
+        Debug.Log("CloudSave: " + occasionPool.Count + " events in the pool");
+        Changed?.Invoke();
+    }
+
+    public const int RerollCost = 5;
+
+    public bool HasRolled => TodayOccasion != null;
+
+    public List<OccasionData> Pool => occasionPool;
+
+    // ROLL on the occasion card: first roll of the day is free, rerolls cost coins.
+    // Returns null if it worked, or a message to show on the card.
+    public string Roll()
+    {
+        if (Week == null) Week = NewWeek();
+        if (occasionPool.Count == 0) return "Events are still loading... try again!";
+
+        if (HasRolled)
+        {
+            if (Buddy == null || Buddy.coins < RerollCost) return "You need " + RerollCost + " coins to reroll.";
+            Buddy.coins -= RerollCost;
+            Week.rerolls++;
+            SaveBuddy();
+        }
+
+        DrawOccasion();
+        SaveWeek();
+        Changed?.Invoke();
+        return null;
+    }
+
+    // Weighted random pick, never the same event twice in a row
+    private void DrawOccasion()
+    {
+        if (occasionPool.Count == 0 || Week == null) return;
+
+        string last = Week.occasionId;
+        int total = 0;
+        foreach (OccasionData o in occasionPool)
+        {
+            if (o.cardId != last || occasionPool.Count == 1) total += Mathf.Max(1, o.weight);
+        }
+
+        int roll = UnityEngine.Random.Range(0, total);
+        foreach (OccasionData o in occasionPool)
+        {
+            if (o.cardId == last && occasionPool.Count > 1) continue;
+            roll -= Mathf.Max(1, o.weight);
+            if (roll < 0)
+            {
+                Week.occasionId = o.cardId;
+                break;
+            }
+        }
+        Debug.Log("CloudSave: today's event is " + Week.occasionId);
+    }
 
     private void Awake()
     {
@@ -81,6 +186,11 @@ public class CloudSave : MonoBehaviour
                 await data.SaveWeekAsync(Week);
             }
 
+            await LoadWardrobe();
+
+            // Start listening to /occasions; the first update draws today's event
+            if (occasionFeed != null) occasionFeed.StartListening();
+
             IsLoaded = true;
             Debug.Log("CloudSave: loaded " + Profile.playerName + " / " + Profile.buddyName +
                       " - " + Buddy.coins + " coins, " + Buddy.stylePoints + " SP, day " + Week.day);
@@ -114,12 +224,149 @@ public class CloudSave : MonoBehaviour
         SaveChosenBuddy();
     }
 
+    // Garments the buddy is wearing right now (sockets holding a garment)
+    public List<WardrobeItemData> WornItems()
+    {
+        List<WardrobeItemData> worn = new List<WardrobeItemData>();
+        foreach (XRSocketInteractor socket in FindObjectsByType<XRSocketInteractor>(FindObjectsSortMode.None))
+        {
+            if (!socket.hasSelection) continue;
+            string id = socket.interactablesSelected[0].transform.name.Replace("Garment_", "");
+            if (wardrobe.TryGetValue(id, out WardrobeItemData item) && !worn.Contains(item)) worn.Add(item);
+        }
+        return worn;
+    }
+
+    // Ready: 3 stars if every requirement is met, 2 if some, 1 if none.
+    // A requirement is met by a worn garment with that tag (or that slot, e.g. "Outer").
+    public int ScoreOutfit(OccasionData occasion, List<string> missing)
+    {
+        if (occasion == null || occasion.requirements == null || occasion.requirements.Length == 0) return 3;
+        List<WardrobeItemData> worn = WornItems();
+        int met = 0;
+        foreach (string need in occasion.requirements)
+        {
+            bool ok = worn.Exists(i => i.slot == need || (i.tags != null && i.tags.Contains(need)));
+            if (ok) met++; else missing?.Add(need);
+        }
+        if (met == occasion.requirements.Length) return 3;
+        return met > 0 ? 2 : 1;
+    }
+
+    // Ready: the event changes the buddy's stats. Good effects scale with the
+    // stars (3 = full); bad effects always apply; a 1-star outfit also upsets them.
+    // Returns the biggest change for the pop-up, e.g. "+15 Happiness".
+    public string ApplyEventEffects(OccasionData occasion, int stars)
+    {
+        if (Buddy == null) Buddy = new BuddyStateData();
+        if (occasion == null) return null;
+
+        int happy = Scale(occasion.happiness, stars) - (stars == 1 ? 5 : 0);
+        int comfort = Scale(occasion.comfort, stars);
+        int confidence = Scale(occasion.confidence, stars) - (stars == 1 ? 5 : 0);
+        int fresh = Scale(occasion.freshness, stars);
+
+        Buddy.happiness = Mathf.Clamp(Buddy.happiness + happy, 0f, 100f);
+        Buddy.comfort = Mathf.Clamp(Buddy.comfort + comfort, 0f, 100f);
+        Buddy.confidence = Mathf.Clamp(Buddy.confidence + confidence, 0f, 100f);
+        Buddy.freshness = Mathf.Clamp(Buddy.freshness + fresh, 0f, 100f);
+
+        Changed?.Invoke();
+        SaveBuddy();
+
+        // Pick the biggest change to show on the pop-up chip
+        string[] names = { "Happiness", "Comfort", "Confidence", "Freshness" };
+        int[] values = { happy, comfort, confidence, fresh };
+        int best = 0;
+        for (int i = 1; i < values.Length; i++) if (Mathf.Abs(values[i]) > Mathf.Abs(values[best])) best = i;
+        return (values[best] >= 0 ? "+" : "") + values[best] + " " + names[best];
+    }
+
+    private static int Scale(int effect, int stars)
+    {
+        return effect > 0 ? Mathf.RoundToInt(effect * stars / 3f) : effect;
+    }
+
+    // Pet button: a little happiness boost
+    public void Pet()
+    {
+        if (Buddy == null) Buddy = new BuddyStateData();
+        Buddy.happiness = Mathf.Min(100f, Buddy.happiness + 5f);
+        Changed?.Invoke();
+        SaveBuddy();
+    }
+
+    public void SaveDayStars(int stars)
+    {
+        if (Week == null) return;
+        Week.dayStars.Add(stars);
+    }
+
+    // Ready: every garment the buddy is wearing gets timesWorn +1
+    public async void RecordOutfit()
+    {
+        if (Week == null) Week = NewWeek();
+        List<WardrobeItemData> changed = new List<WardrobeItemData>();
+
+        foreach (WardrobeItemData item in WornItems())
+        {
+            string id = item.itemId;
+            item.timesWorn++;
+            item.lastWornWeekId = Week.weekId;
+            if (!Week.wornItemIds.Contains(id)) Week.wornItemIds.Add(id);
+            changed.Add(item);
+        }
+
+        Debug.Log("CloudSave: outfit worn - " + changed.Count + " item(s)");
+        if (!CanSave()) return;
+        try
+        {
+            foreach (WardrobeItemData item in changed)
+            {
+                await data.UpdateWardrobeItemAsync(item);
+            }
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning("CloudSave: could not save worn items - " + e.Message);
+        }
+    }
+
+    // Loads the player's 9 garments, adding any that are missing
+    private async Task LoadWardrobe()
+    {
+        wardrobe.Clear();
+        foreach (WardrobeItemData item in await data.LoadWardrobeAsync())
+        {
+            wardrobe[item.itemId] = item;
+        }
+
+        for (int i = 0; i < Garments.GetLength(0); i++)
+        {
+            string id = Garments[i, 0];
+            if (wardrobe.ContainsKey(id)) continue;
+
+            var item = new WardrobeItemData
+            {
+                itemId = id, name = Garments[i, 1], slot = Garments[i, 2], template = id,
+                colorHex = Garments[i, 3], fabric = "Cotton", pattern = "Plain",
+                tags = new List<string>(Garments[i, 4].Split(',')), timesWorn = 0,
+                createdAtUtcMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()
+            };
+            await data.UpdateWardrobeItemAsync(item);
+            wardrobe[id] = item;
+        }
+    }
+
     // Next: remembers which day the player is on
     public void SetDay(int day)
     {
         if (Week == null) Week = NewWeek();
         Week.day = day;
+        Week.occasionId = null;   // new day: the card waits for a fresh ROLL
+        Week.rerolls = 0;
         SaveWeek();
+        Changed?.Invoke();
     }
 
     // After Friday: keeps a copy of the finished week and starts a fresh one

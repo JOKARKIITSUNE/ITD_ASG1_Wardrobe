@@ -148,6 +148,7 @@ GameObject:
   - component: {fileID: 359919330585054854}
   - component: {fileID: 6486172160432272098}
   - component: {fileID: 367052694160554405}
+  - component: {fileID: 4785129694224721513}
   m_Layer: 0
   m_Name: Home
   m_TagString: Untagged
@@ -222,6 +223,18 @@ MonoBehaviour:
   speechText: {fileID: 2612591942840170252}
   forceBuddy: -1
   forgetSavedBuddy: 1
+--- !u!114 &4785129694224721513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2556262178291744075}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ce48e0a6fd117243abd12720267cd58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BuddyCare
 --- !u!1 &3122088343567394162
 GameObject:
   m_ObjectHideFlags: 0
@@ -9188,7 +9201,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9076677280531868028, guid: 2dac0c6228d67cc469c8e80a595a4503, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 9076677280531868028, guid: 2dac0c6228d67cc469c8e80a595a4503, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
@@ -9223,6 +9236,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1072410702385286296}
     - target: {fileID: 9076677280531868028, guid: 2dac0c6228d67cc469c8e80a595a4503, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[4].m_Target
+      value: 
+      objectReference: {fileID: 4785129694224721513}
+    - target: {fileID: 9076677280531868028, guid: 2dac0c6228d67cc469c8e80a595a4503, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
@@ -9236,6 +9253,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9076677280531868028, guid: 2dac0c6228d67cc469c8e80a595a4503, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[3].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9076677280531868028, guid: 2dac0c6228d67cc469c8e80a595a4503, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[4].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 9076677280531868028, guid: 2dac0c6228d67cc469c8e80a595a4503, type: 3}
@@ -9255,6 +9276,10 @@ PrefabInstance:
       value: SetTrigger
       objectReference: {fileID: 0}
     - target: {fileID: 9076677280531868028, guid: 2dac0c6228d67cc469c8e80a595a4503, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[4].m_MethodName
+      value: Pet
+      objectReference: {fileID: 0}
+    - target: {fileID: 9076677280531868028, guid: 2dac0c6228d67cc469c8e80a595a4503, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: TMPro.TMP_Text, Unity.TextMeshPro
       objectReference: {fileID: 0}
@@ -9269,6 +9294,10 @@ PrefabInstance:
     - target: {fileID: 9076677280531868028, guid: 2dac0c6228d67cc469c8e80a595a4503, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[3].m_TargetAssemblyTypeName
       value: UnityEngine.Animator, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 9076677280531868028, guid: 2dac0c6228d67cc469c8e80a595a4503, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[4].m_TargetAssemblyTypeName
+      value: BuddyCare, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 9076677280531868028, guid: 2dac0c6228d67cc469c8e80a595a4503, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument

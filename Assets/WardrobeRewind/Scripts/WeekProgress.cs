@@ -68,6 +68,12 @@ public class WeekProgress : MonoBehaviour
     private TextMeshProUGUI endStylePointsText;
 
     [SerializeField]
+    private Image[] starImages;
+
+    [SerializeField]
+    private Color starOffColor = new Color(0.85f, 0.82f, 0.8f, 0.45f);
+
+    [SerializeField]
     private Color doneColor = new Color(1f, 0.42f, 0.36f);
 
     [SerializeField]
@@ -138,13 +144,54 @@ public class WeekProgress : MonoBehaviour
         completeTitleText.text = "Outfit " + currentDay + "/5 complete!";
         completeMessageText.text = completeMessages[currentDay - 1];
 
-        // Rewards: shown on the pop-up and saved to Firebase
-        if (chipStylePointsText != null) chipStylePointsText.text = "+" + stylePointsPerOutfit + " SP";
-        if (chipCoinsText != null) chipCoinsText.text = "+" + coinsPerOutfit + " coins";
-        if (chipComfortText != null) chipComfortText.text = "+" + comfortPerOutfit + " Comfort";
-        if (CloudSave.Instance != null)
+        // Today's random event (from Firebase) sets the message and rewards
+        var save = CloudSave.Instance;
+        OccasionData occasion = save != null ? save.TodayOccasion : null;
+        int coins = occasion != null ? occasion.coins : coinsPerOutfit;
+        int stylePoints = occasion != null ? occasion.stylePoints : stylePointsPerOutfit;
+
+        // Stars: does the outfit match the event's tags?
+        int stars = 3;
+        if (occasion != null && save != null)
         {
-            CloudSave.Instance.AddRewards(coinsPerOutfit, stylePointsPerOutfit, comfortPerOutfit, dayNames[currentDay - 1]);
+            var missing = new System.Collections.Generic.List<string>();
+            stars = save.ScoreOutfit(occasion, missing);
+            string buddy = save.Profile != null && !string.IsNullOrEmpty(save.Profile.buddyName) ? save.Profile.buddyName : "Your buddy";
+
+            if (stars == 3)
+            {
+                coins += coins / 2;   // perfect match bonus
+                completeMessageText.text = "Perfect fit! " + buddy + " is all set for " + occasion.title + ".";
+            }
+            else if (stars == 2)
+            {
+                completeMessageText.text = "Nice! " + occasion.title + " also wanted something " + string.Join(" + ", missing) + ".";
+            }
+            else
+            {
+                coins /= 2;
+                stylePoints /= 2;
+                completeMessageText.text = "Hmm, " + occasion.title + " needed something " + string.Join(" + ", missing) + ".";
+            }
+            save.SaveDayStars(stars);
+        }
+
+        for (int i = 0; i < starImages.Length; i++)
+        {
+            starImages[i].color = i < stars ? Color.white : starOffColor;
+        }
+
+        // The event changes the buddy's stats (shown on the third chip)
+        string effect = save != null ? save.ApplyEventEffects(occasion, stars) : null;
+
+        // Rewards: shown on the pop-up and saved to Firebase
+        if (chipStylePointsText != null) chipStylePointsText.text = "+" + stylePoints + " SP";
+        if (chipCoinsText != null) chipCoinsText.text = "+" + coins + " coins";
+        if (chipComfortText != null) chipComfortText.text = effect ?? "+" + comfortPerOutfit + " Comfort";
+        if (save != null)
+        {
+            save.RecordOutfit();
+            save.AddRewards(coins, stylePoints, occasion != null ? 0 : comfortPerOutfit, occasion != null ? occasion.cardId : dayNames[currentDay - 1]);
         }
 
         for (int i = 0; i < progressBars.Length; i++)

@@ -50,8 +50,11 @@ public class StyleWeekData
 {
     public string weekId;
     public int day = 1;
+    public string occasionId;   // today's rolled event from /occasions (empty until rolled)
+    public int rerolls;         // paid rerolls used today
     public List<string> occasionsDone = new List<string>();
     public List<string> wornItemIds = new List<string>();
+    public List<int> dayStars = new List<int>();   // 1-3 stars per finished day
     public int stylePoints;
     public bool completed;
     public long updatedAtUtcMs;
@@ -65,6 +68,16 @@ public class OccasionData
     public string title;
     public string story;
     public string[] requirements;
+    public int coins = 10;
+    public int stylePoints = 30;
+    public string rarity = "common";
+    public int weight = 10;
+    public bool active = true;
+    // How the event changes the buddy's stats (scaled by the outfit's stars)
+    public int happiness;
+    public int comfort;
+    public int confidence;
+    public int freshness;
 }
 
 /// <summary>Stores player data under /users/{uid}; do not store private data at a shared root.</summary>
