@@ -1,0 +1,236 @@
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Firebase.Database;
+using UnityEngine;
+
+[Serializable]
+public class PlayerProfileData
+{
+    public string playerName;
+    public string buddyName;
+    public string furColorHex;
+    public string ears;
+    public long createdAtUtcMs;
+    public long updatedAtUtcMs;
+}
+
+[Serializable]
+public class BuddyStateData
+{
+    public int level = 1;
+    public int stylePoints;
+    public int coins;
+    public float comfort = 100f;
+    public float confidence = 100f;
+    public float happiness = 100f;
+    public float freshness = 100f;
+    public long updatedAtUtcMs;
+}
+
+[Serializable]
+public class WardrobeItemData
+{
+    public string itemId;
+    public string name;
+    public string slot;
+    public string template;
+    public string colorHex;
+    public string fabric;
+    public string pattern;
+    public List<string> tags = new List<string>();
+    public int timesWorn;
+    public string lastWornWeekId;
+    public long createdAtUtcMs;
+    public long updatedAtUtcMs;
+}
+
+[Serializable]
+public class StyleWeekData
+{
+    public string weekId;
+    public int day = 1;
+    public List<string> occasionsDone = new List<string>();
+    public List<string> wornItemIds = new List<string>();
+    public int stylePoints;
+    public bool completed;
+    public long updatedAtUtcMs;
+}
+
+[Serializable]
+public class OccasionData
+{
+    public string cardId;
+    public string day;
+    public string title;
+    public string story;
+    public string[] requirements;
+}
+
+/// <summary>Stores player data under /users/{uid}; do not store private data at a shared root.</summary>
+public class WardrobeFirebaseData : MonoBehaviour
+{
+    private FirebaseManager manager;
+
+    private void Awake()
+    {
+        manager = GetComponent<FirebaseManager>();
+        if (manager == null) manager = FirebaseManager.Instance;
+    }
+
+    public async Task SaveProfileAsync(PlayerProfileData profile)
+    {
+        Validate(profile, "profile");
+        long now = UtcNowMs();
+        if (profile.createdAtUtcMs <= 0) profile.createdAtUtcMs = now;
+        profile.updatedAtUtcMs = now;
+        await UserReference("profile").SetRawJsonValueAsync(JsonUtility.ToJson(profile));
+    }
+
+    public async Task<PlayerProfileData> LoadProfileAsync()
+    {
+        DataSnapshot snapshot = await UserReference("profile").GetValueAsync();
+        return snapshot.Exists ? JsonUtility.FromJson<PlayerProfileData>(snapshot.GetRawJsonValue()) : null;
+    }
+
+    public async Task SaveBuddyAsync(BuddyStateData buddy)
+    {
+        Validate(buddy, "buddy state");
+        buddy.updatedAtUtcMs = UtcNowMs();
+        await UserReference("buddy").SetRawJsonValueAsync(JsonUtility.ToJson(buddy));
+    }
+
+    public async Task<BuddyStateData> LoadBuddyAsync()
+    {
+        DataSnapshot snapshot = await UserReference("buddy").GetValueAsync();
+        return snapshot.Exists ? JsonUtility.FromJson<BuddyStateData>(snapshot.GetRawJsonValue()) : null;
+    }
+
+    /// <summary>Creates a new wardrobe record and returns its Firebase push ID.</summary>
+    public async Task<string> CreateWardrobeItemAsync(WardrobeItemData item)
+    {
+        Validate(item, "wardrobe item");
+        DatabaseReference collection = UserReference("wardrobe");
+        item.itemId = collection.Push().Key;
+        item.createdAtUtcMs = UtcNowMs();
+        item.updatedAtUtcMs = item.createdAtUtcMs;
+        await collection.Child(item.itemId).SetRawJsonValueAsync(JsonUtility.ToJson(item));
+        return item.itemId;
+    }
+
+    /// <summary>Updates an existing wardrobe record without replacing its other fields.</summary>
+    public async Task UpdateWardrobeItemAsync(WardrobeItemData item)
+    {
+        Validate(item, "wardrobe item");
+        ValidateKey(item.itemId, "itemId");
+        item.updatedAtUtcMs = UtcNowMs();
+        await UserReference("wardrobe").Child(item.itemId)
+            .UpdateChildrenAsync(ToDictionary(item));
+    }
+
+    public async Task DeleteWardrobeItemAsync(string itemId)
+    {
+        ValidateKey(itemId, "itemId");
+        await UserReference("wardrobe").Child(itemId).RemoveValueAsync();
+    }
+
+    public async Task<WardrobeItemData> LoadWardrobeItemAsync(string itemId)
+    {
+        ValidateKey(itemId, "itemId");
+        DataSnapshot snapshot = await UserReference("wardrobe").Child(itemId).GetValueAsync();
+        return snapshot.Exists ? ParseWardrobeItem(snapshot) : null;
+    }
+
+    public async Task<List<WardrobeItemData>> LoadWardrobeAsync()
+    {
+        DataSnapshot snapshot = await UserReference("wardrobe").GetValueAsync();
+        return ParseWardrobeItems(snapshot);
+    }
+
+    /// <summary>Queries one wardrobe slot. Add slot to the RTDB .indexOn rules.</summary>
+    public async Task<List<WardrobeItemData>> LoadWardrobeBySlotAsync(string slot)
+    {
+        if (string.IsNullOrWhiteSpace(slot)) throw new ArgumentException("slot is required.");
+        DataSnapshot snapshot = await UserReference("wardrobe").OrderByChild("slot").EqualTo(slot).GetValueAsync();
+        return ParseWardrobeItems(snapshot);
+    }
+
+    /// <summary>Queries highest wear counts first. Add timesWorn to RTDB .indexOn rules.</summary>
+    public async Task<List<WardrobeItemData>> LoadMostWornWardrobeAsync(int limit = 20)
+    {
+        if (limit < 1) throw new ArgumentOutOfRangeException("limit");
+        DataSnapshot snapshot = await UserReference("wardrobe").OrderByChild("timesWorn")
+            .LimitToLast(limit).GetValueAsync();
+        List<WardrobeItemData> items = ParseWardrobeItems(snapshot);
+        items.Sort((a, b) => b.timesWorn.CompareTo(a.timesWorn));
+        return items;
+    }
+
+    public async Task SaveWeekAsync(StyleWeekData week)
+    {
+        Validate(week, "week progress");
+        ValidateKey(week.weekId, "weekId");
+        week.updatedAtUtcMs = UtcNowMs();
+        await UserReference("progress").Child(week.weekId).SetRawJsonValueAsync(JsonUtility.ToJson(week));
+    }
+
+    public async Task<StyleWeekData> LoadWeekAsync(string weekId)
+    {
+        ValidateKey(weekId, "weekId");
+        DataSnapshot snapshot = await UserReference("progress").Child(weekId).GetValueAsync();
+        return snapshot.Exists ? JsonUtility.FromJson<StyleWeekData>(snapshot.GetRawJsonValue()) : null;
+    }
+
+    private DatabaseReference UserReference(string path)
+    {
+        if (manager == null) manager = FirebaseManager.Instance;
+        if (manager == null || !manager.IsDatabaseReady || manager.Database == null)
+            throw new InvalidOperationException("Firebase Realtime Database is not ready. Check the Inspector URL and Firebase status.");
+        if (string.IsNullOrWhiteSpace(manager.UserId))
+            throw new InvalidOperationException("Sign in before loading or saving player data.");
+        return manager.Database.GetReference("users").Child(manager.UserId).Child(path);
+    }
+
+    private static List<WardrobeItemData> ParseWardrobeItems(DataSnapshot snapshot)
+    {
+        List<WardrobeItemData> items = new List<WardrobeItemData>();
+        foreach (DataSnapshot child in snapshot.Children)
+        {
+            WardrobeItemData item = ParseWardrobeItem(child);
+            if (item != null) items.Add(item);
+        }
+        return items;
+    }
+
+    private static WardrobeItemData ParseWardrobeItem(DataSnapshot snapshot)
+    {
+        if (!snapshot.Exists || snapshot.GetRawJsonValue() == "null") return null;
+        WardrobeItemData item = JsonUtility.FromJson<WardrobeItemData>(snapshot.GetRawJsonValue());
+        if (item != null) item.itemId = snapshot.Key;
+        return item;
+    }
+
+    private static Dictionary<string, object> ToDictionary(WardrobeItemData item)
+    {
+        return new Dictionary<string, object>
+        {
+            { "itemId", item.itemId }, { "name", item.name }, { "slot", item.slot },
+            { "template", item.template }, { "colorHex", item.colorHex }, { "fabric", item.fabric },
+            { "pattern", item.pattern }, { "tags", item.tags ?? new List<string>() },
+            { "timesWorn", item.timesWorn }, { "lastWornWeekId", item.lastWornWeekId },
+            { "createdAtUtcMs", item.createdAtUtcMs }, { "updatedAtUtcMs", item.updatedAtUtcMs }
+        };
+    }
+
+    private static long UtcNowMs() { return DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(); }
+    private static void Validate(object value, string label)
+    {
+        if (value == null) throw new ArgumentNullException(label);
+    }
+    private static void ValidateKey(string value, string label)
+    {
+        if (string.IsNullOrWhiteSpace(value) || value.Contains(".") || value.Contains("#") ||
+            value.Contains("$") || value.Contains("[") || value.Contains("]") || value.Contains("/"))
+            throw new ArgumentException(label + " must be set and cannot contain Firebase key characters.");
+    }
+}

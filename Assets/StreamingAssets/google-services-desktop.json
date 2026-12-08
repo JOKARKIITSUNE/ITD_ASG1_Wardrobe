@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "892995077908",
+    "project_id": "asg1-dda-wardrobe",
+    "storage_bucket": "asg1-dda-wardrobe.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:892995077908:android:ae332ac77d6a50b11ca401",
+        "android_client_info": {
+          "package_name": "DDA.ASG1.Wardrobe"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDvMg1kDoHZxUvKTlfhfVQffm4DMVfePCg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

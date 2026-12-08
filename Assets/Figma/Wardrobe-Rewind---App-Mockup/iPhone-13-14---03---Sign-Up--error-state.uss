@@ -1,0 +1,16 @@
+.iphone-13-14-03-sign-up-error-state {
+    width: 390px;
+    height: 844px;
+    flex-shrink: 0;
+}
+
+.unity-ui-document__root > .iphone-13-14-03-sign-up-error-state {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    right: 0px;
+    bottom: 0px;
+    width: auto;
+    height: auto;
+}
+

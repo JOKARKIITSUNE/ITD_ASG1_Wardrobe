@@ -1,0 +1,48 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="tokens.uss" />
+    <Style src="iPhone-13-14---02---Log-In.uss" />
+    <ui:VisualElement class="iphone-13-14-02-log-in" style="overflow: hidden; background-color: #FFF7EE;">
+        <ui:VisualElement style="width: 48px; height: 48px; border-radius: 24px; background-color: #FFF; position: absolute; left: 24px; top: 64px;">
+            <ui:VisualElement style="width: 24px; height: 24px; -unity-background-image-tint-color: #2B2340; position: absolute; left: 12px; top: 12px; background-image: url(&quot;project://database/Assets/Figma/Wardrobe-Rewind---App-Mockup/images/img-3fa0f1168313ea6fb567e1d6ab9f773b-313.svg?fileID=7388822144124034973&amp;guid=0cb5caca21b133f44952279a01abb559&amp;type=3#img-3fa0f1168313ea6fb567e1d6ab9f773b-313&quot;); -unity-background-scale-mode: scale-to-fit;" />
+        </ui:VisualElement>
+        <ui:VisualElement style="width: 110px; height: 121px; position: absolute; left: 262px; top: 70px; background-image: url(&quot;project://database/Assets/Figma/Wardrobe-Rewind---App-Mockup/images/img-f4defa60c4287016c74977b591d32087-4307.svg?fileID=7388822144124034973&amp;guid=243cfe1dc2a1e38458910c86fb4f98bc&amp;type=3#img-f4defa60c4287016c74977b591d32087-4307&quot;); -unity-background-scale-mode: scale-to-fit;" />
+        <ui:Label text="Welcome&#10;back!" class="unity-label" style="width: 342px; color: #2B2340; -unity-font-definition: url(&quot;project://database/Assets/WardrobeRewind/Fonts/Fredoka-Bold.ttf?fileID=12800000&amp;guid=1e9a2a148e902f040af7d8401b6e8564&amp;type=3#Fredoka-Bold&quot;); font-size: 34px; -unity-font-style: bold; white-space: normal; position: absolute; left: 24px; top: 128px;" />
+        <ui:Label text="Mochi missed you. Log in to continue your Style Week." class="unity-label" style="width: 342px; color: #7A7290; -unity-font-definition: url(&quot;project://database/Assets/WardrobeRewind/Fonts/Nunito-Bold.ttf?fileID=12800000&amp;guid=40326e997076a6449869cc8f8a666c66&amp;type=3#Nunito-Bold&quot;); font-size: 15px; white-space: normal; position: absolute; left: 24px; top: 218px;" />
+        <ui:VisualElement style="width: 342px; height: 74px; position: absolute; left: 24px; top: 276px;">
+            <ui:Label text="Email" class="unity-label" style="color: #7A7290; -unity-font-definition: url(&quot;project://database/Assets/WardrobeRewind/Fonts/Nunito-Bold.ttf?fileID=12800000&amp;guid=40326e997076a6449869cc8f8a666c66&amp;type=3#Nunito-Bold&quot;); font-size: 12px; -unity-font-style: bold; white-space: nowrap; position: absolute; left: 0px; top: 0px;" />
+            <ui:VisualElement style="width: 342px; height: 52px; border-radius: 16px; border-width: 1.5px; border-color: #EADFD3; overflow: hidden; background-color: #FFF; position: absolute; left: 0px; top: 22px;">
+                <ui:VisualElement style="width: 20px; height: 20px; -unity-background-image-tint-color: #7A7290; position: absolute; left: 16px; top: 15px; background-image: url(&quot;project://database/Assets/Figma/Wardrobe-Rewind---App-Mockup/images/img-d51213e66adddef46f6a6cb2c00e0abf-573.svg?fileID=7388822144124034973&amp;guid=347f027be2e43fd47b1f4d4e24d73fb1&amp;type=3#img-d51213e66adddef46f6a6cb2c00e0abf-573&quot;); -unity-background-scale-mode: scale-to-fit;" />
+                <ui:Label text="kir@email.com" class="unity-label" style="width: 277px; color: #2B2340; -unity-font-definition: url(&quot;project://database/Assets/WardrobeRewind/Fonts/Nunito-Bold.ttf?fileID=12800000&amp;guid=40326e997076a6449869cc8f8a666c66&amp;type=3#Nunito-Bold&quot;); font-size: 15px; white-space: normal; position: absolute; left: 46px; top: 14px;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement style="width: 342px; height: 74px; position: absolute; left: 24px; top: 366px;">
+            <ui:Label text="Password" class="unity-label" style="color: #7A7290; -unity-font-definition: url(&quot;project://database/Assets/WardrobeRewind/Fonts/Nunito-Bold.ttf?fileID=12800000&amp;guid=40326e997076a6449869cc8f8a666c66&amp;type=3#Nunito-Bold&quot;); font-size: 12px; -unity-font-style: bold; white-space: nowrap; position: absolute; left: 0px; top: 0px;" />
+            <ui:VisualElement style="width: 342px; height: 52px; border-radius: 16px; border-width: 2px; border-color: #FF6B5B; overflow: hidden; background-color: #FFF; position: absolute; left: 0px; top: 22px;">
+                <ui:VisualElement style="width: 20px; height: 20px; -unity-background-image-tint-color: #7A7290; position: absolute; left: 16px; top: 14px; background-image: url(&quot;project://database/Assets/Figma/Wardrobe-Rewind---App-Mockup/images/img-d676065d95c4402d70031778a023a3ac-729.svg?fileID=7388822144124034973&amp;guid=96348cf1be2cdcc45a776aefc11cfef6&amp;type=3#img-d676065d95c4402d70031778a023a3ac-729&quot;); -unity-background-scale-mode: scale-to-fit;" />
+                <ui:Label text="••••••••" class="unity-label" style="width: 276px; color: #2B2340; -unity-font-definition: url(&quot;project://database/Assets/WardrobeRewind/Fonts/Nunito-Bold.ttf?fileID=12800000&amp;guid=40326e997076a6449869cc8f8a666c66&amp;type=3#Nunito-Bold&quot;); font-size: 15px; white-space: normal; position: absolute; left: 46px; top: 14px;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label text="Forgot password?" class="unity-label" style="width: 342px; color: #FF6B5B; -unity-font-definition: url(&quot;project://database/Assets/WardrobeRewind/Fonts/Nunito-Bold.ttf?fileID=12800000&amp;guid=40326e997076a6449869cc8f8a666c66&amp;type=3#Nunito-Bold&quot;); font-size: 15px; -unity-font-style: bold; -unity-text-align: middle-right; white-space: normal; position: absolute; left: 24px; top: 456px;" />
+        <ui:VisualElement style="width: 342px; height: 56px; border-radius: 18px; background-color: #FF6B5B; position: absolute; left: 24px; top: 613px;">
+            <ui:Label text="Log In" class="unity-label" style="color: #FFF; -unity-font-definition: url(&quot;project://database/Assets/WardrobeRewind/Fonts/Fredoka-Bold.ttf?fileID=12800000&amp;guid=1e9a2a148e902f040af7d8401b6e8564&amp;type=3#Fredoka-Bold&quot;); font-size: 17px; -unity-font-style: bold; white-space: nowrap; position: absolute; left: 148px; top: 18px;" />
+        </ui:VisualElement>
+        <ui:VisualElement style="width: 342px; height: 16px; overflow: hidden; position: absolute; left: 24px; top: 685px;">
+            <ui:VisualElement style="width: 153px; height: 2px; background-color: #EADFD3; position: absolute; left: 0px; top: 7px;" />
+            <ui:Label text="or" class="unity-label" style="color: #7A7290; -unity-font-definition: url(&quot;project://database/Assets/WardrobeRewind/Fonts/Nunito-Bold.ttf?fileID=12800000&amp;guid=40326e997076a6449869cc8f8a666c66&amp;type=3#Nunito-Bold&quot;); font-size: 12px; -unity-font-style: bold; white-space: nowrap; position: absolute; left: 165px; top: 0px;" />
+            <ui:VisualElement style="width: 153px; height: 2px; background-color: #EADFD3; position: absolute; left: 189px; top: 7px;" />
+        </ui:VisualElement>
+        <ui:VisualElement style="width: 342px; height: 56px; border-radius: 18px; border-width: 2px; border-color: #EADFD3; background-color: #FFF; position: absolute; left: 24px; top: 717px;">
+            <ui:Label text="Play as Guest" class="unity-label" style="color: #2B2340; -unity-font-definition: url(&quot;project://database/Assets/WardrobeRewind/Fonts/Fredoka-Bold.ttf?fileID=12800000&amp;guid=1e9a2a148e902f040af7d8401b6e8564&amp;type=3#Fredoka-Bold&quot;); font-size: 17px; -unity-font-style: bold; white-space: nowrap; position: absolute; left: 117px; top: 16px;" />
+        </ui:VisualElement>
+        <ui:Label text="New here? Sign up" class="unity-label" style="width: 342px; color: #2B2340; -unity-font-definition: url(&quot;project://database/Assets/WardrobeRewind/Fonts/Nunito-Bold.ttf?fileID=12800000&amp;guid=40326e997076a6449869cc8f8a666c66&amp;type=3#Nunito-Bold&quot;); font-size: 15px; -unity-font-style: bold; -unity-text-align: middle-center; white-space: normal; position: absolute; left: 24px; top: 789px;" />
+        <ui:VisualElement style="width: 334px; height: 20px; position: absolute; left: 28px; top: 18px;">
+            <ui:Label text="9:41" class="unity-label" style="color: #2B2340; -unity-font-definition: url(&quot;project://database/Assets/WardrobeRewind/Fonts/Nunito-Bold.ttf?fileID=12800000&amp;guid=40326e997076a6449869cc8f8a666c66&amp;type=3#Nunito-Bold&quot;); font-size: 15px; -unity-font-style: bold; white-space: nowrap; position: absolute; left: 0px; top: 0px;" />
+            <ui:VisualElement style="width: 3px; height: 4px; border-radius: 1px; background-color: #2B2340; position: absolute; left: 272px; top: 10px;" />
+            <ui:VisualElement style="width: 3px; height: 6.5px; border-radius: 1px; background-color: #2B2340; position: absolute; left: 277px; top: 8px;" />
+            <ui:VisualElement style="width: 3px; height: 9px; border-radius: 1px; background-color: #2B2340; position: absolute; left: 282px; top: 5px;" />
+            <ui:VisualElement style="width: 3px; height: 11.5px; border-radius: 1px; background-color: #2B2340; position: absolute; left: 287px; top: 3px;" />
+            <ui:VisualElement style="width: 22px; height: 11px; border-radius: 3px; border-width: 1px; border-color: rgba(43, 35, 64, 0.50); position: absolute; left: 312px; top: 3px;" />
+            <ui:VisualElement style="width: 16px; height: 7px; border-radius: 1.5px; background-color: #2B2340; position: absolute; left: 315px; top: 5px;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

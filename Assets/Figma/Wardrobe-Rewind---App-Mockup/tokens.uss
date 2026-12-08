@@ -1,0 +1,15 @@
+:root {
+    --bg-cream: rgba(255, 247, 238, 1);
+    --surface-white: rgba(255, 255, 255, 1);
+    --ink-default: rgba(43, 35, 64, 1);
+    --ink-muted: rgba(122, 114, 144, 1);
+    --brand-coral: rgba(255, 107, 91, 1);
+    --brand-coral-dark: rgba(224, 80, 63, 1);
+    --brand-teal: rgba(46, 196, 182, 1);
+    --brand-butter: rgba(255, 209, 102, 1);
+    --brand-lavender: rgba(184, 169, 255, 1);
+    --brand-mint: rgba(200, 242, 224, 1);
+    --line-soft: rgba(234, 223, 211, 1);
+    --status-danger: rgba(229, 72, 77, 1);
+    --brand-blush: rgba(255, 226, 221, 1);
+}
