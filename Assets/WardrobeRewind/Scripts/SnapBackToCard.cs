@@ -23,6 +23,7 @@ public class SnapBackToCard : MonoBehaviour
     private Transform homeParent;
     private Vector3 homePosition;
     private Quaternion homeRotation;
+    private bool goHomeLater;
 
     private void Awake()
     {
@@ -34,6 +35,13 @@ public class SnapBackToCard : MonoBehaviour
 
     private void OnEnable()
     {
+        // It was switched off while being sent home: finish the move now
+        if (goHomeLater)
+        {
+            goHomeLater = false;
+            GoHomeNow();
+        }
+
         // Card found again after being lost: put a loose garment back in place
         if (homeParent != null && transform.parent == homeParent && !grab.isSelected)
         {
@@ -64,6 +72,14 @@ public class SnapBackToCard : MonoBehaviour
 
     private void GoHomeNow()
     {
+        // Unity can't change the parent while the garment is being switched off
+        // (e.g. its card left the camera view), so do it when it is switched on again
+        if (!gameObject.activeInHierarchy)
+        {
+            goHomeLater = true;
+            return;
+        }
+
         transform.SetParent(homeParent, false);
         transform.localPosition = homePosition;
         transform.localRotation = homeRotation;
