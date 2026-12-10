@@ -41,6 +41,8 @@ public class WardrobeItemData
     public List<string> tags = new List<string>();
     public int timesWorn;
     public string lastWornWeekId;
+    public bool colourCaptured;   // true for clothes the player snapped with the camera
+    public bool loaded;           // snapped clothes on their hanger card (max 3 per category)
     public long createdAtUtcMs;
     public long updatedAtUtcMs;
 }
@@ -231,6 +233,7 @@ public class WardrobeFirebaseData : MonoBehaviour
             { "template", item.template }, { "colorHex", item.colorHex }, { "fabric", item.fabric },
             { "pattern", item.pattern }, { "tags", item.tags ?? new List<string>() },
             { "timesWorn", item.timesWorn }, { "lastWornWeekId", item.lastWornWeekId },
+            { "colourCaptured", item.colourCaptured }, { "loaded", item.loaded },
             { "createdAtUtcMs", item.createdAtUtcMs }, { "updatedAtUtcMs", item.updatedAtUtcMs }
         };
     }

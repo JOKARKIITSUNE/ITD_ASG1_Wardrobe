@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 1124069533169748590}
   - component: {fileID: 3028550380304788613}
   - component: {fileID: 5992139510507339667}
+  - component: {fileID: 7005304780590771386}
   m_Layer: 0
   m_Name: Garment_Tee
   m_TagString: Untagged
@@ -265,6 +266,19 @@ MonoBehaviour:
   grab: {fileID: 1124069533169748590}
   waitTime: 0.2
   glideTime: 0.15
+--- !u!114 &7005304780590771386
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4684780439674440387}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abcd8c70cb2dd1247b05c86b904f9d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
+  garmentId: Tee
 --- !u!1001 &6165450479734227182
 PrefabInstance:
   m_ObjectHideFlags: 0

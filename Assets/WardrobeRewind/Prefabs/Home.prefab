@@ -13524,8 +13524,71 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7630722233878816052, guid: 5f9dded01e2e547499964346d769464a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9157986282003064086}
+    - targetCorrespondingSourceObject: {fileID: 5304568711098783371, guid: 5f9dded01e2e547499964346d769464a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7387108784710827397}
+    - targetCorrespondingSourceObject: {fileID: 7709924545766338395, guid: 5f9dded01e2e547499964346d769464a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6282025094715833004}
+    - targetCorrespondingSourceObject: {fileID: 916881203480971744, guid: 5f9dded01e2e547499964346d769464a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 297964171278530241}
+    - targetCorrespondingSourceObject: {fileID: 7412040404810017825, guid: 5f9dded01e2e547499964346d769464a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7941263674143112012}
+    - targetCorrespondingSourceObject: {fileID: 3248533460960183129, guid: 5f9dded01e2e547499964346d769464a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4438251277863686344}
+    - targetCorrespondingSourceObject: {fileID: 3758600966550967640, guid: 5f9dded01e2e547499964346d769464a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9135430907650920333}
+    - targetCorrespondingSourceObject: {fileID: 911194811814726889, guid: 5f9dded01e2e547499964346d769464a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5443901297598643594}
+    - targetCorrespondingSourceObject: {fileID: 8164056725589971892, guid: 5f9dded01e2e547499964346d769464a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6427317810676663282}
   m_SourcePrefab: {fileID: 100100000, guid: 5f9dded01e2e547499964346d769464a, type: 3}
+--- !u!1 &1075421275972677186 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 916881203480971744, guid: 5f9dded01e2e547499964346d769464a, type: 3}
+  m_PrefabInstance: {fileID: 168255425971021730}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &297964171278530241
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1075421275972677186}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abcd8c70cb2dd1247b05c86b904f9d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
+  garmentId: Jeans
+--- !u!1 &1076630454316936011 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 911194811814726889, guid: 5f9dded01e2e547499964346d769464a, type: 3}
+  m_PrefabInstance: {fileID: 168255425971021730}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5443901297598643594
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1076630454316936011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abcd8c70cb2dd1247b05c86b904f9d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
+  garmentId: Sneakers
 --- !u!1 &1187968518040824077 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1308648057623236271, guid: 5f9dded01e2e547499964346d769464a, type: 3}
@@ -13561,6 +13624,42 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2831071175322362264, guid: 5f9dded01e2e547499964346d769464a, type: 3}
   m_PrefabInstance: {fileID: 168255425971021730}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &3404959446395806971 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3248533460960183129, guid: 5f9dded01e2e547499964346d769464a, type: 3}
+  m_PrefabInstance: {fileID: 168255425971021730}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4438251277863686344
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3404959446395806971}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abcd8c70cb2dd1247b05c86b904f9d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
+  garmentId: Shorts
+--- !u!1 &3926286484704670458 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3758600966550967640, guid: 5f9dded01e2e547499964346d769464a, type: 3}
+  m_PrefabInstance: {fileID: 168255425971021730}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &9135430907650920333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3926286484704670458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abcd8c70cb2dd1247b05c86b904f9d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
+  garmentId: Skirt
 --- !u!1 &4823935601288665907 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4658917421034454161, guid: 5f9dded01e2e547499964346d769464a, type: 3}
@@ -13571,16 +13670,106 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 5425352387784538639, guid: 5f9dded01e2e547499964346d769464a, type: 3}
   m_PrefabInstance: {fileID: 168255425971021730}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &5460718213383401769 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5304568711098783371, guid: 5f9dded01e2e547499964346d769464a, type: 3}
+  m_PrefabInstance: {fileID: 168255425971021730}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7387108784710827397
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5460718213383401769}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abcd8c70cb2dd1247b05c86b904f9d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
+  garmentId: Hoodie
 --- !u!1 &5987836632540150742 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5858289049569631348, guid: 5f9dded01e2e547499964346d769464a, type: 3}
   m_PrefabInstance: {fileID: 168255425971021730}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &7244347937382452099 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7412040404810017825, guid: 5f9dded01e2e547499964346d769464a, type: 3}
+  m_PrefabInstance: {fileID: 168255425971021730}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7941263674143112012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7244347937382452099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abcd8c70cb2dd1247b05c86b904f9d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
+  garmentId: LongSleeve
 --- !u!1 &7537516543503918626 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7696476078623588736, guid: 5f9dded01e2e547499964346d769464a, type: 3}
   m_PrefabInstance: {fileID: 168255425971021730}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &7542092235295115513 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7709924545766338395, guid: 5f9dded01e2e547499964346d769464a, type: 3}
+  m_PrefabInstance: {fileID: 168255425971021730}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6282025094715833004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7542092235295115513}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abcd8c70cb2dd1247b05c86b904f9d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
+  garmentId: Jacket
+--- !u!1 &7759708868351705750 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7630722233878816052, guid: 5f9dded01e2e547499964346d769464a, type: 3}
+  m_PrefabInstance: {fileID: 168255425971021730}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &9157986282003064086
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7759708868351705750}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abcd8c70cb2dd1247b05c86b904f9d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
+  garmentId: Boots
+--- !u!1 &8293745113677771798 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8164056725589971892, guid: 5f9dded01e2e547499964346d769464a, type: 3}
+  m_PrefabInstance: {fileID: 168255425971021730}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6427317810676663282
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8293745113677771798}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abcd8c70cb2dd1247b05c86b904f9d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
+  garmentId: Tee
 --- !u!1 &9099644662941427534 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8943495684627087596, guid: 5f9dded01e2e547499964346d769464a, type: 3}
@@ -15535,13 +15724,112 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5100653402590707195, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8985923068465107098}
+    - targetCorrespondingSourceObject: {fileID: 6842981286003245718, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1223353076232932314}
+    - targetCorrespondingSourceObject: {fileID: 6937625765542269377, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8655357146283070446}
+    - targetCorrespondingSourceObject: {fileID: 2291188499587309199, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3253134235675167292}
+    - targetCorrespondingSourceObject: {fileID: 2694240240499955970, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8397306136135982124}
+    - targetCorrespondingSourceObject: {fileID: 8255600418982122755, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2600533686127151183}
+    - targetCorrespondingSourceObject: {fileID: 5459688192783155362, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4716443122049941177}
+    - targetCorrespondingSourceObject: {fileID: 8323370897711694933, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5658566955568505989}
+    - targetCorrespondingSourceObject: {fileID: 4877748019271411925, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 871632461977187607}
   m_SourcePrefab: {fileID: 100100000, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
+--- !u!1 &74670008331730600 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5459688192783155362, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
+  m_PrefabInstance: {fileID: 5390230986552311306}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4716443122049941177
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 74670008331730600}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abcd8c70cb2dd1247b05c86b904f9d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
+  garmentId: Skirt
+--- !u!1 &683649378732824287 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4877748019271411925, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
+  m_PrefabInstance: {fileID: 5390230986552311306}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &871632461977187607
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 683649378732824287}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abcd8c70cb2dd1247b05c86b904f9d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
+  garmentId: Tee
+--- !u!1 &866058615122723825 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5100653402590707195, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
+  m_PrefabInstance: {fileID: 5390230986552311306}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8985923068465107098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 866058615122723825}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abcd8c70cb2dd1247b05c86b904f9d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
+  garmentId: Boots
 --- !u!95 &1072410702385286296 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 4912307186580877970, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
   m_PrefabInstance: {fileID: 5390230986552311306}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1457712447302302876 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6842981286003245718, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
+  m_PrefabInstance: {fileID: 5390230986552311306}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1223353076232932314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1457712447302302876}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abcd8c70cb2dd1247b05c86b904f9d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
+  garmentId: Hoodie
 --- !u!1 &1830199150448632109 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6029157615193726759, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
@@ -15552,11 +15840,65 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 5787737584111560592, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
   m_PrefabInstance: {fileID: 5390230986552311306}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &3065428962357178315 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6937625765542269377, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
+  m_PrefabInstance: {fileID: 5390230986552311306}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8655357146283070446
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3065428962357178315}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abcd8c70cb2dd1247b05c86b904f9d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
+  garmentId: Jacket
 --- !u!1 &4028857837210840905 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 9017493283764490563, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
   m_PrefabInstance: {fileID: 5390230986552311306}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &4061185084726586121 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8255600418982122755, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
+  m_PrefabInstance: {fileID: 5390230986552311306}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2600533686127151183
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4061185084726586121}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abcd8c70cb2dd1247b05c86b904f9d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
+  garmentId: Shorts
+--- !u!1 &4129659285190670943 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8323370897711694933, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
+  m_PrefabInstance: {fileID: 5390230986552311306}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5658566955568505989
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4129659285190670943}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abcd8c70cb2dd1247b05c86b904f9d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
+  garmentId: Sneakers
 --- !u!1 &4340485892658209651 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8570757366037634425, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
@@ -15567,6 +15909,24 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1855353608258668796, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
   m_PrefabInstance: {fileID: 5390230986552311306}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &6126616551540678789 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2291188499587309199, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
+  m_PrefabInstance: {fileID: 5390230986552311306}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3253134235675167292
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6126616551540678789}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abcd8c70cb2dd1247b05c86b904f9d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
+  garmentId: Jeans
 --- !u!1 &6797270445725403620 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1484274670923003886, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
@@ -15587,6 +15947,24 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2687770402835201383, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
   m_PrefabInstance: {fileID: 5390230986552311306}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &8047422082890393352 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2694240240499955970, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
+  m_PrefabInstance: {fileID: 5390230986552311306}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8397306136135982124
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8047422082890393352}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abcd8c70cb2dd1247b05c86b904f9d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
+  garmentId: LongSleeve
 --- !u!1 &8763410187393602198 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3697474692330974364, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
@@ -17132,8 +17510,53 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6824437182532195526, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7502758537151338330}
+    - targetCorrespondingSourceObject: {fileID: 5603671424027577234, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6410632489820749027}
+    - targetCorrespondingSourceObject: {fileID: 645871199280583063, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4927218736582997252}
+    - targetCorrespondingSourceObject: {fileID: 3657826458751947222, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4438613805823642633}
+    - targetCorrespondingSourceObject: {fileID: 8640569939507656963, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1448624037859035633}
+    - targetCorrespondingSourceObject: {fileID: 1919448836106179305, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5782514232173110020}
+    - targetCorrespondingSourceObject: {fileID: 8324376869455043643, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6725113249536154884}
+    - targetCorrespondingSourceObject: {fileID: 3364705698028296605, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2594968356496536575}
+    - targetCorrespondingSourceObject: {fileID: 2013386651910693043, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5351984157692411213}
   m_SourcePrefab: {fileID: 100100000, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
+--- !u!1 &67105519753169345 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6824437182532195526, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
+  m_PrefabInstance: {fileID: 6799077989621931271}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7502758537151338330
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 67105519753169345}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abcd8c70cb2dd1247b05c86b904f9d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
+  garmentId: Boots
 --- !u!1 &150341160282178803 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6651028392368593396, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
@@ -17149,16 +17572,106 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 5758683855136832154, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
   m_PrefabInstance: {fileID: 6799077989621931271}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1413866472827803285 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5603671424027577234, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
+  m_PrefabInstance: {fileID: 6799077989621931271}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6410632489820749027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1413866472827803285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abcd8c70cb2dd1247b05c86b904f9d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
+  garmentId: Hoodie
 --- !u!1 &1716599614433143423 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5298972223699924856, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
   m_PrefabInstance: {fileID: 6799077989621931271}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &3004558442746749956 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8640569939507656963, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
+  m_PrefabInstance: {fileID: 6799077989621931271}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1448624037859035633
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3004558442746749956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abcd8c70cb2dd1247b05c86b904f9d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
+  garmentId: LongSleeve
+--- !u!1 &3304812820311245116 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8324376869455043643, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
+  m_PrefabInstance: {fileID: 6799077989621931271}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6725113249536154884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3304812820311245116}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abcd8c70cb2dd1247b05c86b904f9d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
+  garmentId: Skirt
 --- !u!1 &4746660500262028295 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2271129210534271232, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
   m_PrefabInstance: {fileID: 6799077989621931271}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &4969843012326838254 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1919448836106179305, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
+  m_PrefabInstance: {fileID: 6799077989621931271}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5782514232173110020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4969843012326838254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abcd8c70cb2dd1247b05c86b904f9d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
+  garmentId: Shorts
+--- !u!1 &5020336104288681396 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2013386651910693043, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
+  m_PrefabInstance: {fileID: 6799077989621931271}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5351984157692411213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5020336104288681396}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abcd8c70cb2dd1247b05c86b904f9d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
+  garmentId: Tee
 --- !u!1 &5684255509461569381 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1205175985399665250, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
@@ -17174,6 +17687,24 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 1005825896428584897, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
   m_PrefabInstance: {fileID: 6799077989621931271}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &6245847302457642128 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 645871199280583063, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
+  m_PrefabInstance: {fileID: 6799077989621931271}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4927218736582997252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6245847302457642128}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abcd8c70cb2dd1247b05c86b904f9d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
+  garmentId: Jacket
 --- !u!1 &6740545128447479135 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 274745399788277848, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
@@ -17189,11 +17720,47 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3856798448130072726, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
   m_PrefabInstance: {fileID: 6799077989621931271}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &7825031429380164817 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3657826458751947222, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
+  m_PrefabInstance: {fileID: 6799077989621931271}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4438613805823642633
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7825031429380164817}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abcd8c70cb2dd1247b05c86b904f9d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
+  garmentId: Jeans
 --- !u!4 &7836534445942656313 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3646750110669459518, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
   m_PrefabInstance: {fileID: 6799077989621931271}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &8136592109267453082 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3364705698028296605, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
+  m_PrefabInstance: {fileID: 6799077989621931271}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2594968356496536575
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8136592109267453082}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abcd8c70cb2dd1247b05c86b904f9d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
+  garmentId: Sneakers
 --- !u!1 &9003625546385387205 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2497352455910159298, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}

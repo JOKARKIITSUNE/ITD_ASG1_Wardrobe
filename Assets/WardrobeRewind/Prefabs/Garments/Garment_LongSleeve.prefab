@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 1351832868853340502}
   - component: {fileID: 4524932062461704213}
   - component: {fileID: 5473483929038972913}
+  - component: {fileID: 1930326532740699525}
   m_Layer: 0
   m_Name: Garment_LongSleeve
   m_TagString: Untagged
@@ -265,6 +266,19 @@ MonoBehaviour:
   grab: {fileID: 1351832868853340502}
   waitTime: 0.2
   glideTime: 0.15
+--- !u!114 &1930326532740699525
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7325671566427957819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abcd8c70cb2dd1247b05c86b904f9d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
+  garmentId: LongSleeve
 --- !u!1001 &1974070259786028991
 PrefabInstance:
   m_ObjectHideFlags: 0

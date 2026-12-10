@@ -224,6 +224,89 @@ public class CloudSave : MonoBehaviour
         SaveChosenBuddy();
     }
 
+    // Snapped clothes on a hanger card, per category (Top, Outer, Bottom, Shoes)
+    public const int MaxLoadedPerCategory = 3;
+
+    // The saved record for a garment (null if not loaded yet)
+    public WardrobeItemData GetItem(string id)
+    {
+        return id != null && wardrobe.TryGetValue(id, out WardrobeItemData item) ? item : null;
+    }
+
+    // What a hanger garment can cycle through: the starter piece first,
+    // then the snapped pieces of that type that are loaded on the card
+    public List<WardrobeItemData> CardItems(string template)
+    {
+        List<WardrobeItemData> list = new List<WardrobeItemData>();
+        WardrobeItemData starter = GetItem(template);
+        if (starter != null) list.Add(starter);
+        foreach (WardrobeItemData item in SnappedItems(null))
+            if (item.template == template && item.loaded) list.Add(item);
+        return list;
+    }
+
+    // Every snapped piece (or only one category), oldest first
+    public List<WardrobeItemData> SnappedItems(string slot)
+    {
+        List<WardrobeItemData> list = new List<WardrobeItemData>();
+        foreach (WardrobeItemData item in wardrobe.Values)
+            if (item.colourCaptured && item.itemId != item.template && (slot == null || item.slot == slot)) list.Add(item);
+        list.Sort((a, b) => a.createdAtUtcMs.CompareTo(b.createdAtUtcMs));
+        return list;
+    }
+
+    public int LoadedCount(string slot)
+    {
+        return SnappedItems(slot).FindAll(i => i.loaded).Count;
+    }
+
+    // Capture screen Save: adds the snapped piece as a NEW wardrobe item.
+    // It goes on its hanger card straight away if that category has room.
+    public async Task AddSnappedItem(WardrobeItemData item)
+    {
+        item.colourCaptured = true;
+        item.loaded = LoadedCount(item.slot) < MaxLoadedPerCategory;
+        item.createdAtUtcMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        item.itemId = "local_" + Guid.NewGuid().ToString("N");
+        if (CanSave())
+        {
+            try
+            {
+                await data.CreateWardrobeItemAsync(item);   // gives it a Firebase push ID
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("CloudSave: could not save snapped item - " + e.Message);
+            }
+        }
+        wardrobe[item.itemId] = item;
+        Debug.Log("CloudSave: snapped " + item.name + " (" + item.template + ", " + item.colorHex + ") loaded " + item.loaded);
+        Changed?.Invoke();
+    }
+
+    // Wardrobe screen: put a snapped piece on / off its card. False if the card is full.
+    public bool SetLoaded(WardrobeItemData item, bool loaded)
+    {
+        if (loaded && !item.loaded && LoadedCount(item.slot) >= MaxLoadedPerCategory) return false;
+        item.loaded = loaded;
+        Changed?.Invoke();
+        SaveItem(item);
+        return true;
+    }
+
+    private async void SaveItem(WardrobeItemData item)
+    {
+        if (!CanSave() || item.itemId.StartsWith("local_")) return;
+        try
+        {
+            await data.UpdateWardrobeItemAsync(item);
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning("CloudSave: could not save item - " + e.Message);
+        }
+    }
+
     // Garments the buddy is wearing right now (sockets holding a garment)
     public List<WardrobeItemData> WornItems()
     {
@@ -231,7 +314,9 @@ public class CloudSave : MonoBehaviour
         foreach (XRSocketInteractor socket in FindObjectsByType<XRSocketInteractor>(FindObjectsSortMode.None))
         {
             if (!socket.hasSelection) continue;
-            string id = socket.interactablesSelected[0].transform.name.Replace("Garment_", "");
+            // The garment knows which of the player's pieces it is right now
+            string template = socket.interactablesSelected[0].transform.name.Replace("Garment_", "");
+            string id = GarmentColour.CurrentItemId(template);
             if (wardrobe.TryGetValue(id, out WardrobeItemData item) && !worn.Contains(item)) worn.Add(item);
         }
         return worn;
@@ -344,6 +429,18 @@ public class CloudSave : MonoBehaviour
         for (int i = 0; i < Garments.GetLength(0); i++)
         {
             string id = Garments[i, 0];
+
+            // Older saves customised the starter itself: keep that look as a
+            // snapped piece and put the starter back to how it was
+            if (wardrobe.TryGetValue(id, out WardrobeItemData old) && old.colourCaptured)
+            {
+                var moved = JsonUtility.FromJson<WardrobeItemData>(JsonUtility.ToJson(old));
+                moved.loaded = true;
+                moved.createdAtUtcMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                await data.CreateWardrobeItemAsync(moved);
+                wardrobe[moved.itemId] = moved;
+                wardrobe.Remove(id);
+            }
             if (wardrobe.ContainsKey(id)) continue;
 
             var item = new WardrobeItemData
