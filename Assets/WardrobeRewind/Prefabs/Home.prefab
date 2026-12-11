@@ -13571,6 +13571,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
   garmentId: Jeans
+  nameLabel: {fileID: 0}
+  colourButton: {fileID: 0}
+  colourDot: {fileID: 0}
+  colourCount: {fileID: 0}
 --- !u!1 &1076630454316936011 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 911194811814726889, guid: 5f9dded01e2e547499964346d769464a, type: 3}
@@ -13589,6 +13593,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
   garmentId: Sneakers
+  nameLabel: {fileID: 0}
+  colourButton: {fileID: 0}
+  colourDot: {fileID: 0}
+  colourCount: {fileID: 0}
 --- !u!1 &1187968518040824077 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1308648057623236271, guid: 5f9dded01e2e547499964346d769464a, type: 3}
@@ -13642,6 +13650,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
   garmentId: Shorts
+  nameLabel: {fileID: 0}
+  colourButton: {fileID: 0}
+  colourDot: {fileID: 0}
+  colourCount: {fileID: 0}
 --- !u!1 &3926286484704670458 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3758600966550967640, guid: 5f9dded01e2e547499964346d769464a, type: 3}
@@ -13660,6 +13672,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
   garmentId: Skirt
+  nameLabel: {fileID: 0}
+  colourButton: {fileID: 0}
+  colourDot: {fileID: 0}
+  colourCount: {fileID: 0}
 --- !u!1 &4823935601288665907 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4658917421034454161, guid: 5f9dded01e2e547499964346d769464a, type: 3}
@@ -13688,6 +13704,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
   garmentId: Hoodie
+  nameLabel: {fileID: 0}
+  colourButton: {fileID: 0}
+  colourDot: {fileID: 0}
+  colourCount: {fileID: 0}
 --- !u!1 &5987836632540150742 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5858289049569631348, guid: 5f9dded01e2e547499964346d769464a, type: 3}
@@ -13711,6 +13731,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
   garmentId: LongSleeve
+  nameLabel: {fileID: 0}
+  colourButton: {fileID: 0}
+  colourDot: {fileID: 0}
+  colourCount: {fileID: 0}
 --- !u!1 &7537516543503918626 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7696476078623588736, guid: 5f9dded01e2e547499964346d769464a, type: 3}
@@ -13734,6 +13758,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
   garmentId: Jacket
+  nameLabel: {fileID: 0}
+  colourButton: {fileID: 0}
+  colourDot: {fileID: 0}
+  colourCount: {fileID: 0}
 --- !u!1 &7759708868351705750 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7630722233878816052, guid: 5f9dded01e2e547499964346d769464a, type: 3}
@@ -13752,6 +13780,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
   garmentId: Boots
+  nameLabel: {fileID: 0}
+  colourButton: {fileID: 0}
+  colourDot: {fileID: 0}
+  colourCount: {fileID: 0}
 --- !u!1 &8293745113677771798 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8164056725589971892, guid: 5f9dded01e2e547499964346d769464a, type: 3}
@@ -13770,6 +13802,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
   garmentId: Tee
+  nameLabel: {fileID: 0}
+  colourButton: {fileID: 0}
+  colourDot: {fileID: 0}
+  colourCount: {fileID: 0}
 --- !u!1 &9099644662941427534 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8943495684627087596, guid: 5f9dded01e2e547499964346d769464a, type: 3}
@@ -13932,6 +13968,10 @@ PrefabInstance:
     - target: {fileID: 7701056498358551857, guid: 2dac0c6228d67cc469c8e80a595a4503, type: 3}
       propertyPath: m_Name
       value: Button_Equip
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701056498358551857, guid: 2dac0c6228d67cc469c8e80a595a4503, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9076677280531868028, guid: 2dac0c6228d67cc469c8e80a595a4503, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
@@ -15771,6 +15811,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
   garmentId: Skirt
+  nameLabel: {fileID: 0}
+  colourButton: {fileID: 0}
+  colourDot: {fileID: 0}
+  colourCount: {fileID: 0}
 --- !u!1 &683649378732824287 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4877748019271411925, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
@@ -15789,6 +15833,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
   garmentId: Tee
+  nameLabel: {fileID: 0}
+  colourButton: {fileID: 0}
+  colourDot: {fileID: 0}
+  colourCount: {fileID: 0}
 --- !u!1 &866058615122723825 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5100653402590707195, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
@@ -15807,6 +15855,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
   garmentId: Boots
+  nameLabel: {fileID: 0}
+  colourButton: {fileID: 0}
+  colourDot: {fileID: 0}
+  colourCount: {fileID: 0}
 --- !u!95 &1072410702385286296 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 4912307186580877970, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
@@ -15830,6 +15882,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
   garmentId: Hoodie
+  nameLabel: {fileID: 0}
+  colourButton: {fileID: 0}
+  colourDot: {fileID: 0}
+  colourCount: {fileID: 0}
 --- !u!1 &1830199150448632109 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6029157615193726759, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
@@ -15858,6 +15914,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
   garmentId: Jacket
+  nameLabel: {fileID: 0}
+  colourButton: {fileID: 0}
+  colourDot: {fileID: 0}
+  colourCount: {fileID: 0}
 --- !u!1 &4028857837210840905 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 9017493283764490563, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
@@ -15881,6 +15941,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
   garmentId: Shorts
+  nameLabel: {fileID: 0}
+  colourButton: {fileID: 0}
+  colourDot: {fileID: 0}
+  colourCount: {fileID: 0}
 --- !u!1 &4129659285190670943 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8323370897711694933, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
@@ -15899,6 +15963,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
   garmentId: Sneakers
+  nameLabel: {fileID: 0}
+  colourButton: {fileID: 0}
+  colourDot: {fileID: 0}
+  colourCount: {fileID: 0}
 --- !u!1 &4340485892658209651 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8570757366037634425, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
@@ -15927,6 +15995,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
   garmentId: Jeans
+  nameLabel: {fileID: 0}
+  colourButton: {fileID: 0}
+  colourDot: {fileID: 0}
+  colourCount: {fileID: 0}
 --- !u!1 &6797270445725403620 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1484274670923003886, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
@@ -15965,6 +16037,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
   garmentId: LongSleeve
+  nameLabel: {fileID: 0}
+  colourButton: {fileID: 0}
+  colourDot: {fileID: 0}
+  colourCount: {fileID: 0}
 --- !u!1 &8763410187393602198 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3697474692330974364, guid: d04b8c6ea1541dd448a734a3ad8cd571, type: 3}
@@ -17557,6 +17633,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
   garmentId: Boots
+  nameLabel: {fileID: 0}
+  colourButton: {fileID: 0}
+  colourDot: {fileID: 0}
+  colourCount: {fileID: 0}
 --- !u!1 &150341160282178803 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6651028392368593396, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
@@ -17590,6 +17670,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
   garmentId: Hoodie
+  nameLabel: {fileID: 0}
+  colourButton: {fileID: 0}
+  colourDot: {fileID: 0}
+  colourCount: {fileID: 0}
 --- !u!1 &1716599614433143423 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5298972223699924856, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
@@ -17613,6 +17697,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
   garmentId: LongSleeve
+  nameLabel: {fileID: 0}
+  colourButton: {fileID: 0}
+  colourDot: {fileID: 0}
+  colourCount: {fileID: 0}
 --- !u!1 &3304812820311245116 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8324376869455043643, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
@@ -17631,6 +17719,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
   garmentId: Skirt
+  nameLabel: {fileID: 0}
+  colourButton: {fileID: 0}
+  colourDot: {fileID: 0}
+  colourCount: {fileID: 0}
 --- !u!1 &4746660500262028295 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2271129210534271232, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
@@ -17654,6 +17746,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
   garmentId: Shorts
+  nameLabel: {fileID: 0}
+  colourButton: {fileID: 0}
+  colourDot: {fileID: 0}
+  colourCount: {fileID: 0}
 --- !u!1 &5020336104288681396 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2013386651910693043, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
@@ -17672,6 +17768,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
   garmentId: Tee
+  nameLabel: {fileID: 0}
+  colourButton: {fileID: 0}
+  colourDot: {fileID: 0}
+  colourCount: {fileID: 0}
 --- !u!1 &5684255509461569381 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1205175985399665250, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
@@ -17705,6 +17805,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
   garmentId: Jacket
+  nameLabel: {fileID: 0}
+  colourButton: {fileID: 0}
+  colourDot: {fileID: 0}
+  colourCount: {fileID: 0}
 --- !u!1 &6740545128447479135 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 274745399788277848, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
@@ -17738,6 +17842,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
   garmentId: Jeans
+  nameLabel: {fileID: 0}
+  colourButton: {fileID: 0}
+  colourDot: {fileID: 0}
+  colourCount: {fileID: 0}
 --- !u!4 &7836534445942656313 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3646750110669459518, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
@@ -17761,6 +17869,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GarmentColour
   garmentId: Sneakers
+  nameLabel: {fileID: 0}
+  colourButton: {fileID: 0}
+  colourDot: {fileID: 0}
+  colourCount: {fileID: 0}
 --- !u!1 &9003625546385387205 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2497352455910159298, guid: 2ee5d63c0dd1fd04b80a287d9804ec68, type: 3}
@@ -17949,7 +18061,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 993727853819545987, guid: a8ed5a71df218c8408aee14aaecfcb12, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 1.4
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 993727853819545987, guid: a8ed5a71df218c8408aee14aaecfcb12, type: 3}
       propertyPath: m_AnchoredPosition.y

@@ -53,7 +53,12 @@ public class ImageTracker : MonoBehaviour
 
         foreach (KeyValuePair<TrackableId, ARTrackedImage> lostObj in eventArgs.removed)
         {
-            UpdateImage(lostObj.Value);
+            // Card removed for good: hide its content
+            if (lostObj.Value != null && spawnedPrefabs.TryGetValue(lostObj.Value.referenceImage.name, out GameObject content))
+            {
+                content.transform.SetParent(null);
+                content.SetActive(false);
+            }
         }
     }
 
@@ -61,7 +66,10 @@ public class ImageTracker : MonoBehaviour
     {
         if(trackedImage != null)
         {
-            if (trackedImage.trackingState == TrackingState.Limited || trackedImage.trackingState == TrackingState.None)
+            // Limited = the card is just out of view, so keep its content (and the
+            // buddy's clothes) where they are. Only hide it when tracking is gone.
+            // (AR Foundation docs: images out of view usually go to Limited, not removed)
+            if (trackedImage.trackingState == TrackingState.None)
             {
                 //Disable the associated content
                 spawnedPrefabs[trackedImage.referenceImage.name].transform.SetParent(null);
