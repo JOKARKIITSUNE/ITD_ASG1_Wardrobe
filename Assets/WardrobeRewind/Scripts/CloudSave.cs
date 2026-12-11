@@ -3,6 +3,7 @@
 // On Success calls SetUpPlayer, which loads (or creates) the player's
 // profile, buddy (coins/SP/stats) and current week under users/{uid}.
 // WeekProgress calls AddRewards (Ready), SetDay (Next) and CompleteWeek.
+// BuddyShop calls BuyFood, Feed and DropHunger (snacks saved under users/{uid}/inventory).
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -141,6 +142,10 @@ public class CloudSave : MonoBehaviour
     private void Awake()
     {
         Instance = this;
+
+        // Starter snacks so Feed works before (or without) logging in
+        Inventory = new InventoryData();
+        foreach (string food in StarterFood) AddFood(food, 1);
         if (data == null)
         {
             data = GetComponent<WardrobeFirebaseData>();
@@ -177,6 +182,22 @@ public class CloudSave : MonoBehaviour
                 Buddy = new BuddyStateData();   // level 1, 0 coins, 0 SP, stats at 100
                 await data.SaveBuddyAsync(Buddy);
                 Debug.Log("CloudSave: new buddy created");
+            }
+
+            // Hunger kept dropping while the app was closed
+            if (Buddy.updatedAtUtcMs > 0)
+            {
+                double hoursAway = (DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() - Buddy.updatedAtUtcMs) / 3600000.0;
+                Buddy.hunger = Mathf.Clamp(Buddy.hunger - (float)hoursAway * HungerPerHour, 0f, 100f);
+            }
+
+            Inventory = await data.LoadInventoryAsync();
+            if (Inventory == null)
+            {
+                Inventory = new InventoryData();
+                foreach (string food in StarterFood) AddFood(food, 1);
+                await data.SaveInventoryAsync(Inventory);
+                Debug.Log("CloudSave: starter snacks added");
             }
 
             Week = await data.LoadWeekAsync(CurrentWeekId);
@@ -372,13 +393,124 @@ public class CloudSave : MonoBehaviour
         return effect > 0 ? Mathf.RoundToInt(effect * stars / 3f) : effect;
     }
 
-    // Pet button: a little happiness boost
+    // Pet button: a little happiness boost, plus +1 coin a few times a day
+    public const int PetCoinsPerDay = 5;
+
     public void Pet()
     {
         if (Buddy == null) Buddy = new BuddyStateData();
         Buddy.happiness = Mathf.Min(100f, Buddy.happiness + 5f);
+
+        string today = DateTime.Now.ToString("yyyy-MM-dd");
+        if (Buddy.petCoinDay != today)
+        {
+            Buddy.petCoinDay = today;
+            Buddy.petCoinsToday = 0;
+        }
+        if (Buddy.petCoinsToday < PetCoinsPerDay)
+        {
+            Buddy.petCoinsToday++;
+            Buddy.coins++;
+        }
+
         Changed?.Invoke();
         SaveBuddy();
+    }
+
+    // ---------- Food: hunger, shop and feeding ----------
+    public InventoryData Inventory { get; private set; }
+
+    // How fast hunger empties (100 -> 0 in about 8 hours), also while the app is closed
+    public const float HungerPerHour = 12f;
+
+    // Snacks every new player starts with
+    private static readonly string[] StarterFood = { "Strawberry", "Strawberry", "Strawberry", "Cookie" };
+
+    public int FoodCount(string id)
+    {
+        if (Inventory == null) return 0;
+        FoodStack stack = Inventory.food.Find(f => f.id == id);
+        return stack != null ? stack.count : 0;
+    }
+
+    private void AddFood(string id, int amount)
+    {
+        if (Inventory == null) Inventory = new InventoryData();
+        FoodStack stack = Inventory.food.Find(f => f.id == id);
+        if (stack == null)
+        {
+            stack = new FoodStack { id = id };
+            Inventory.food.Add(stack);
+        }
+        stack.count = Mathf.Max(0, stack.count + amount);
+    }
+
+    // Shop: takes the coins and adds one snack. Returns false if there aren't enough coins.
+    public bool BuyFood(string id, int price)
+    {
+        if (Buddy == null) Buddy = new BuddyStateData();
+        if (Buddy.coins < price) return false;
+
+        Buddy.coins -= price;
+        AddFood(id, 1);
+        Debug.Log("CloudSave: bought " + id + " for " + price + " coins (" + Buddy.coins + " left)");
+
+        Changed?.Invoke();
+        SaveBuddy();
+        SaveInventory();
+        LogPurchase(new PurchaseData { itemId = id, price = price, coinsLeft = Buddy.coins });
+        return true;
+    }
+
+    // Feed: uses one snack and fills hunger and happiness. Returns false if none are left.
+    public bool Feed(string id, float hunger, float happiness)
+    {
+        if (FoodCount(id) <= 0) return false;
+        if (Buddy == null) Buddy = new BuddyStateData();
+
+        AddFood(id, -1);
+        Buddy.hunger = Mathf.Min(100f, Buddy.hunger + hunger);
+        Buddy.happiness = Mathf.Min(100f, Buddy.happiness + happiness);
+        Debug.Log("CloudSave: fed " + id + " - hunger " + Buddy.hunger + ", " + FoodCount(id) + " left");
+
+        Changed?.Invoke();
+        SaveBuddy();
+        SaveInventory();
+        return true;
+    }
+
+    // Hunger slowly drops while playing (BuddyShop calls this every few seconds)
+    public void DropHunger(float hours)
+    {
+        if (Buddy == null) return;
+        Buddy.hunger = Mathf.Max(0f, Buddy.hunger - hours * HungerPerHour);
+        Changed?.Invoke();
+    }
+
+    public async void SaveInventory()
+    {
+        if (!CanSave() || Inventory == null) return;
+        try
+        {
+            await data.SaveInventoryAsync(Inventory);
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning("CloudSave: could not save inventory - " + e.Message);
+        }
+    }
+
+    private async void LogPurchase(PurchaseData purchase)
+    {
+        if (!CanSave()) return;
+        try
+        {
+            await data.LogPurchaseAsync(purchase);
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning("CloudSave: could not log purchase - " + e.Message);
+        }
     }
 
     public void SaveDayStars(int stars)

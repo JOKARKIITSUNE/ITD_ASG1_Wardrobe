@@ -1117,6 +1117,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ce48e0a6fd117243abd12720267cd58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuddyCare
+  speechText: {fileID: 2612591942840170252}
+  models:
+  - {fileID: 6029831968287630022}
+  - {fileID: 2644375433730278860}
+  - {fileID: 1072410702385286296}
+  eatTrigger: Hop
+  hungryLine: I'm hungry... snack time?
 --- !u!114 &6698167612635256293
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14197,27 +14204,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9076677280531868028, guid: 2dac0c6228d67cc469c8e80a595a4503, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9076677280531868028, guid: 2dac0c6228d67cc469c8e80a595a4503, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 2612591942840170252}
+      objectReference: {fileID: 4785129694224721513}
     - target: {fileID: 9076677280531868028, guid: 2dac0c6228d67cc469c8e80a595a4503, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 9076677280531868028, guid: 2dac0c6228d67cc469c8e80a595a4503, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: set_text
+      value: Feed
       objectReference: {fileID: 0}
     - target: {fileID: 9076677280531868028, guid: 2dac0c6228d67cc469c8e80a595a4503, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: TMPro.TMP_Text, Unity.TextMeshPro
+      value: BuddyCare, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 9076677280531868028, guid: 2dac0c6228d67cc469c8e80a595a4503, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
-      value: Yum! More please!
+      value: 
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -25,7 +25,36 @@ public class BuddyStateData
     public float confidence = 100f;
     public float happiness = 100f;
     public float freshness = 100f;
+    public float hunger = 100f;      // drops over real time, food fills it back up
+    public int petCoinsToday;        // Pet gives +1 coin, a few times a day
+    public string petCoinDay;        // the day petCoinsToday counts for (yyyy-MM-dd)
     public long updatedAtUtcMs;
+}
+
+// One kind of food the player owns, e.g. Strawberry x5
+[Serializable]
+public class FoodStack
+{
+    public string id;
+    public int count;
+}
+
+// users/{uid}/inventory: the snacks bought in the shop
+[Serializable]
+public class InventoryData
+{
+    public List<FoodStack> food = new List<FoodStack>();
+    public long updatedAtUtcMs;
+}
+
+// users/{uid}/purchases/{pushId}: one record per shop purchase
+[Serializable]
+public class PurchaseData
+{
+    public string itemId;
+    public int price;
+    public int coinsLeft;
+    public long createdAtUtcMs;
 }
 
 [Serializable]
@@ -179,6 +208,28 @@ public class WardrobeFirebaseData : MonoBehaviour
         List<WardrobeItemData> items = ParseWardrobeItems(snapshot);
         items.Sort((a, b) => b.timesWorn.CompareTo(a.timesWorn));
         return items;
+    }
+
+    public async Task SaveInventoryAsync(InventoryData inventory)
+    {
+        Validate(inventory, "inventory");
+        inventory.updatedAtUtcMs = UtcNowMs();
+        await UserReference("inventory").SetRawJsonValueAsync(JsonUtility.ToJson(inventory));
+    }
+
+    public async Task<InventoryData> LoadInventoryAsync()
+    {
+        DataSnapshot snapshot = await UserReference("inventory").GetValueAsync();
+        return snapshot.Exists ? JsonUtility.FromJson<InventoryData>(snapshot.GetRawJsonValue()) : null;
+    }
+
+    /// <summary>Adds a purchase record with its own push ID (a simple shop history).</summary>
+    public async Task LogPurchaseAsync(PurchaseData purchase)
+    {
+        Validate(purchase, "purchase");
+        purchase.createdAtUtcMs = UtcNowMs();
+        DatabaseReference record = UserReference("purchases").Push();
+        await record.SetRawJsonValueAsync(JsonUtility.ToJson(purchase));
     }
 
     public async Task SaveWeekAsync(StyleWeekData week)
