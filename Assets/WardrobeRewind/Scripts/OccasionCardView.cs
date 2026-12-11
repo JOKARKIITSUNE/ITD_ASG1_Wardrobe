@@ -1,4 +1,4 @@
-// Gen-AI code (Claude, Anthropic): the occasion card in AR. Before rolling it
+// Gen-AI-assisted code (Claude, Anthropic): the occasion card in AR. Before rolling it
 // shows "???" and a ROLL button; pressing it spins through the event names
 // like a slot machine, lands on a random event from Firebase (rare events
 // flash gold) and pops the card. Rerolls cost coins (see CloudSave.Roll).

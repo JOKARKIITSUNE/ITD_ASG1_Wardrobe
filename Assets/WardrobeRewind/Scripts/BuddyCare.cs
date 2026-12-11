@@ -1,4 +1,4 @@
-// Gen-AI code (Claude, Anthropic): sits on the Home card so its buttons can
+// Gen-AI-assisted code (Claude, Anthropic): sits on the Home card so its buttons can
 // reach the player's save (prefabs can't link to scene objects directly).
 // Pet gives the buddy a little happiness (and a coin). Feed opens the snack
 // sheet (BuddyShop); when a snack is eaten the buddy hops and says thanks.

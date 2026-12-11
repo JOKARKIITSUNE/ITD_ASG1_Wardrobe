@@ -1,4 +1,4 @@
-// Gen-AI code (Claude, Anthropic): sends a garment back to its spot on the
+// Gen-AI-assisted code (Claude, Anthropic): sends a garment back to its spot on the
 // hanger card when you let go of it or when another piece swaps it off the
 // buddy, unless the buddy caught it first.
 // Called by the XR Grab Interactable's Select Exited event (set in the Inspector).

@@ -1,4 +1,4 @@
-// Gen-AI code (Claude, Anthropic): connects the Log In and Sign Up screens to
+// Gen-AI-assisted code (Claude, Anthropic): connects the Log In and Sign Up screens to
 // FirebaseManager. Put one on each screen, drag in its input fields and status
 // text, and wire its buttons to LogIn / SignUp / PlayAsGuest / ForgotPassword.
 // "On Success" (set in the Inspector) only runs when Firebase says it worked.
@@ -113,7 +113,7 @@ public class AuthScreen : MonoBehaviour
             PlayerProfileData profile = await data.LoadProfileAsync();
             if (profile == null)
             {
-                profile = new PlayerProfileData { buddyName = "Mochi" };
+                profile = new PlayerProfileData { buddyName = "" };   // buddy comes from the blind box
             }
             profile.playerName = playerName;
             await data.SaveProfileAsync(profile);

@@ -232,7 +232,7 @@ public class BuddyShop : MonoBehaviour
         }
         else
         {
-            ShowToast("Not enough coins - dress Mochi for an occasion to earn more!", null);
+            ShowToast("Not enough coins - dress " + BuddyName() + " for an occasion to earn more!", null);
         }
     }
 
@@ -322,7 +322,7 @@ public class BuddyShop : MonoBehaviour
         bool hasPick = selected >= 0 && selected < foods.Length && Count(selected) > 0;
         if (selectedInfo != null)
         {
-            if (munching && selected >= 0) selectedInfo.text = "Mochi ate a " + foods[selected].id + "!";
+            if (munching && selected >= 0) selectedInfo.text = BuddyName() + " ate a " + foods[selected].id + "!";
             else if (hasPick) selectedInfo.text = foods[selected].id + ":  Hunger +" + foods[selected].hunger + "   Happy +" + foods[selected].happiness;
             else selectedInfo.text = "No snacks left - buy some in the Shop!";
         }
@@ -370,6 +370,11 @@ public class BuddyShop : MonoBehaviour
             if (Count(i) > 0) return i;
         }
         return -1;
+    }
+
+    private string BuddyName()
+    {
+        return CloudSave.Instance != null ? CloudSave.Instance.BuddyName : "Your buddy";
     }
 
     private void ShowToast(string message, Sprite icon)

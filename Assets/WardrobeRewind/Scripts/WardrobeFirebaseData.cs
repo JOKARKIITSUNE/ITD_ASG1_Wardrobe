@@ -86,6 +86,7 @@ public class StyleWeekData
     public List<string> occasionsDone = new List<string>();
     public List<string> wornItemIds = new List<string>();
     public List<int> dayStars = new List<int>();   // 1-3 stars per finished day
+    public List<string> dayOutfits = new List<string>();   // item ids worn each day, comma separated
     public int stylePoints;
     public bool completed;
     public long updatedAtUtcMs;

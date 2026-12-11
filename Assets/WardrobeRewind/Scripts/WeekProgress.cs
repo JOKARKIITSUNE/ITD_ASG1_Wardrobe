@@ -1,10 +1,13 @@
-// Gen-AI code (Claude, Anthropic) - credited in README.
+// Gen-AI-assisted code (Claude, Anthropic) - credited in README.
 // Keeps track of the Style Week (Day 1-5): updates the HUD, shows the
 // "Outfit complete" pop-up after Ready, moves to the next day, and opens
 // the Week Complete screen after Friday. Buttons call these methods
 // through their OnClick events in the Inspector. Each outfit gives coins,
 // Style Points and comfort, saved through CloudSave; the HUD shows the totals
 // and the saved day is restored after logging in.
+// Ready only works once today's event has been rolled (a quick toast says so),
+// and after Friday the Week Complete screen is filled in by WeekSummaryView.
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -38,6 +41,23 @@ public class WeekProgress : MonoBehaviour
 
     [SerializeField]
     private GameObject endScreen;
+
+    // Fills the Week Complete screen with this week's real outfits and stars
+    [SerializeField]
+    private WeekSummaryView weekSummary;
+
+    [Header("Toast (e.g. \"Roll today's event first!\")")]
+    [SerializeField]
+    private GameObject toast;
+
+    [SerializeField]
+    private TextMeshProUGUI toastText;
+
+    [SerializeField]
+    private float toastSeconds = 2.5f;
+
+    [SerializeField]
+    private string rollFirstMessage = "Roll today's event on the card first!";
 
     [Header("Rewards (per outfit)")]
     [SerializeField]
@@ -86,14 +106,15 @@ public class WeekProgress : MonoBehaviour
 
     private string[] completeMessages = new string[]
     {
-        "Comfy and casual, Mochi is ready for class.",
+        "Comfy and casual, {buddy} is ready for class.",
         "Light and sporty, perfect for the gym.",
-        "Perfect for the rain, Mochi feels cosy and confident.",
-        "Sharp and smart, Mochi nailed the interview look.",
+        "Perfect for the rain, {buddy} feels cosy and confident.",
+        "Sharp and smart, {buddy} nailed the interview look.",
         "Dressed up and breezy for dinner out!"
     };
 
     private int currentDay = 1;
+    private Coroutine toastRoutine;
 
     private void Start()
     {
@@ -141,12 +162,19 @@ public class WeekProgress : MonoBehaviour
             return;
         }
 
-        completeTitleText.text = "Outfit " + currentDay + "/5 complete!";
-        completeMessageText.text = completeMessages[currentDay - 1];
-
-        // Today's random event (from Firebase) sets the message and rewards
+        // Today's random event (from Firebase) sets the message and rewards.
+        // Once the events have loaded, the player has to roll before Ready counts.
         var save = CloudSave.Instance;
         OccasionData occasion = save != null ? save.TodayOccasion : null;
+        if (save != null && save.Pool.Count > 0 && occasion == null)
+        {
+            ShowToast(rollFirstMessage);
+            return;
+        }
+
+        string buddyName = save != null ? save.BuddyName : "Your buddy";
+        completeTitleText.text = "Outfit " + currentDay + "/5 complete!";
+        completeMessageText.text = completeMessages[currentDay - 1].Replace("{buddy}", buddyName);
         int coins = occasion != null ? occasion.coins : coinsPerOutfit;
         int stylePoints = occasion != null ? occasion.stylePoints : stylePointsPerOutfit;
 
@@ -156,7 +184,7 @@ public class WeekProgress : MonoBehaviour
         {
             var missing = new System.Collections.Generic.List<string>();
             stars = save.ScoreOutfit(occasion, missing);
-            string buddy = save.Profile != null && !string.IsNullOrEmpty(save.Profile.buddyName) ? save.Profile.buddyName : "Your buddy";
+            string buddy = buddyName;
 
             if (stars == 3)
             {
@@ -173,8 +201,8 @@ public class WeekProgress : MonoBehaviour
                 stylePoints /= 2;
                 completeMessageText.text = "Hmm, " + occasion.title + " needed something " + string.Join(" + ", missing) + ".";
             }
-            save.SaveDayStars(stars);
         }
+        if (save != null) save.SaveDayStars(stars);
 
         for (int i = 0; i < starImages.Length; i++)
         {
@@ -232,6 +260,8 @@ public class WeekProgress : MonoBehaviour
                 {
                     endStylePointsText.text = "+" + CloudSave.Instance.Week.stylePoints;
                 }
+                // Fill in the Week Complete screen before the week is reset
+                if (weekSummary != null) weekSummary.Show(CloudSave.Instance.Week);
                 CloudSave.Instance.CompleteWeek();
             }
             hud.SetActive(false);
@@ -257,6 +287,21 @@ public class WeekProgress : MonoBehaviour
         hud.SetActive(false);
         outfitCompletePopup.SetActive(false);
         UpdateHud();
+    }
+
+    private void ShowToast(string message)
+    {
+        if (toast == null) return;
+        if (toastText != null) toastText.text = message;
+        if (toastRoutine != null) StopCoroutine(toastRoutine);
+        toastRoutine = StartCoroutine(HideToast());
+    }
+
+    private IEnumerator HideToast()
+    {
+        toast.SetActive(true);
+        yield return new WaitForSeconds(toastSeconds);
+        toast.SetActive(false);
     }
 
     private void UpdateHud()

@@ -1,6 +1,10 @@
 // Blind box: when the box opens, picks 1 of the 3 buddies at random
 // (1/3 chance each), shows only that buddy and remembers the pick so
 // through an Animation Event.
+// Gen-AI code (Claude, Anthropic): the pick is saved on the player's account
+// (CloudSave) instead of the phone, so every account gets its own buddy.
+// When a player logs in, the box shows their buddy, or closes again
+// if this account hasn't opened it yet.
 using UnityEngine;
 using TMPro;
 
@@ -23,25 +27,54 @@ public class BlindBox : MonoBehaviour
     [SerializeField]
     private int forceBuddy = -1;
 
-    // For testing: forget the saved buddy so the box can be opened again
-    [SerializeField]
-    private bool forgetSavedBuddy = false;
+    // Hint shown while the box is still closed (taken from the speech bubble)
+    private string closedHint;
 
-    private string saveKey = "ChosenBuddy";
-
-    private void Start()
+    private void Awake()
     {
-        if (forgetSavedBuddy)
+        closedHint = speechText.text;
+        if (CloudSave.Instance != null) CloudSave.Instance.PlayerLoaded += ShowSavedBuddy;
+    }
+
+    private void OnDestroy()
+    {
+        if (CloudSave.Instance != null) CloudSave.Instance.PlayerLoaded -= ShowSavedBuddy;
+    }
+
+    private void OnEnable()
+    {
+        ShowSavedBuddy();
+    }
+
+    // Shows this player's buddy, or closes the box if they haven't opened it yet
+    private void ShowSavedBuddy()
+    {
+        int saved = SavedPick();
+        if (saved >= 0)
         {
-            PlayerPrefs.DeleteKey(saveKey);
+            ShowBuddy(saved);
+            if (boxAnimator.isActiveAndEnabled) boxAnimator.Play("Opened");
+            return;
         }
 
-        // Already opened before: skip the box and show the same buddy
-        if (PlayerPrefs.HasKey(saveKey))
+        foreach (GameObject buddy in buddies)
         {
-            ShowBuddy(PlayerPrefs.GetInt(saveKey));
-            boxAnimator.Play("Opened");
+            buddy.SetActive(false);
         }
+        speechText.text = closedHint;
+        if (boxAnimator.isActiveAndEnabled)
+        {
+            boxAnimator.ResetTrigger("Tap");
+            boxAnimator.Play("Closed", 0, 0f);
+        }
+    }
+
+    // The buddy saved on this account, or -1 if the box hasn't been opened
+    private int SavedPick()
+    {
+        CloudSave save = CloudSave.Instance;
+        if (save == null || !save.HasBuddy) return -1;
+        return System.Array.IndexOf(buddyNames, save.BuddyName);
     }
 
     // Called by the Animation Event at the start of the Open animation
@@ -55,13 +88,14 @@ public class BlindBox : MonoBehaviour
         }
 
         // No reroll: once picked, always the same buddy
-        if (PlayerPrefs.HasKey(saveKey))
+        int saved = SavedPick();
+        if (saved >= 0)
         {
-            pick = PlayerPrefs.GetInt(saveKey);
+            pick = saved;
         }
 
-        PlayerPrefs.SetInt(saveKey, pick);
-        PlayerPrefs.Save();
+        // Save the buddy's name to the player's account so every screen uses it
+        if (CloudSave.Instance != null) CloudSave.Instance.SaveChosenBuddy(buddyNames[pick]);
 
         ShowBuddy(pick);
         Debug.Log("Blind box revealed: " + buddyNames[pick]);

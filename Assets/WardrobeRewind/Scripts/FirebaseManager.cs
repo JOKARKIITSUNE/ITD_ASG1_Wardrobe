@@ -18,6 +18,8 @@ public class FirebaseManager : MonoBehaviour
     public bool FirebaseInitialized { get; private set; }
     public bool IsDatabaseReady => FirebaseInitialized && Database != null;
     public bool IsSignedIn => CurrentUser != null;
+    // Gen-AI (Claude): true for Play as Guest (anonymous) accounts
+    public bool IsGuest => CurrentUser != null && CurrentUser.IsAnonymous;
     public string LastError { get; private set; }
 
     [Header("Firebase Realtime Database")]
@@ -100,7 +102,11 @@ public class FirebaseManager : MonoBehaviour
     public async Task ContinueAsGuestAsync()
     {
         EnsureAuthReady();
-        if (CurrentUser != null) return;
+        // Already a guest on this device: carry on with the same guest save
+        if (CurrentUser != null && CurrentUser.IsAnonymous) return;
+        // Someone is logged in with email: sign them out so the guest gets
+        // their own save instead of playing on that account
+        if (CurrentUser != null) Auth.SignOut();
         try
         {
             await Auth.SignInAnonymouslyAsync();

@@ -18,17 +18,22 @@ public class CloudSave : MonoBehaviour
     [SerializeField]
     private WardrobeFirebaseData data;
 
-    // Same key and names BlindBox uses for the buddy it picked
-    [SerializeField]
-    private string chosenBuddyKey = "ChosenBuddy";
-
-    [SerializeField]
-    private string[] buddyNames = new string[] { "Mochi", "Boba", "Matcha" };
 
     public PlayerProfileData Profile { get; private set; }
     public BuddyStateData Buddy { get; private set; }
     public StyleWeekData Week { get; private set; }
     public bool IsLoaded { get; private set; }
+
+    // The buddy the blind box gave this player (Mochi / Boba / Matcha).
+    // Saved on the account, so each player on the same phone has their own.
+    public string BuddyName => HasBuddy ? Profile.buddyName : "Your buddy";
+
+    // False until this account has opened its blind box
+    public bool HasBuddy => Profile != null && !string.IsNullOrEmpty(Profile.buddyName);
+
+    // A player finished logging in (or logged out). BlindBox listens so it
+    // shows this player's buddy, not the last player's
+    public event Action PlayerLoaded;
 
     // Fires when the player's data is loaded or changes (HUD listens to this)
     public event Action Changed;
@@ -166,12 +171,18 @@ public class CloudSave : MonoBehaviour
             return;
         }
 
+        // A different player may have been playing a moment ago:
+        // take their clothes off the buddy and show the starter pieces again
+        TakeOffClothes();
+        GarmentColour.ShowStarters();
+
         try
         {
             Profile = await data.LoadProfileAsync();
             if (Profile == null)
             {
-                Profile = new PlayerProfileData { playerName = "Guest", buddyName = ChosenBuddyName() };
+                // No buddy yet: the player opens their own blind box
+                Profile = new PlayerProfileData { playerName = "Guest", buddyName = "" };
                 await data.SaveProfileAsync(Profile);
                 Debug.Log("CloudSave: new profile created");
             }
@@ -216,6 +227,7 @@ public class CloudSave : MonoBehaviour
             Debug.Log("CloudSave: loaded " + Profile.playerName + " / " + Profile.buddyName +
                       " - " + Buddy.coins + " coins, " + Buddy.stylePoints + " SP, day " + Week.day);
             Changed?.Invoke();
+            PlayerLoaded?.Invoke();
         }
         catch (Exception e)
         {
@@ -242,7 +254,6 @@ public class CloudSave : MonoBehaviour
         Changed?.Invoke();
         SaveBuddy();
         SaveWeek();
-        SaveChosenBuddy();
     }
 
     // Snapped clothes on a hanger card, per category (Top, Outer, Bottom, Shoes)
@@ -534,6 +545,9 @@ public class CloudSave : MonoBehaviour
             changed.Add(item);
         }
 
+        // Remember today's outfit for the lookbook on the Week Complete screen
+        Week.dayOutfits.Add(string.Join(",", changed.ConvertAll(i => i.itemId)));
+
         Debug.Log("CloudSave: outfit worn - " + changed.Count + " item(s)");
         if (!CanSave()) return;
         try
@@ -663,21 +677,18 @@ public class CloudSave : MonoBehaviour
         return new StyleWeekData { weekId = CurrentWeekId, day = 1 };
     }
 
-    // Writes the blind-box pick into the profile (Mochi / Boba / Matcha)
-    public async void SaveChosenBuddy()
+    // Writes the blind-box pick into the profile (Mochi / Boba / Matcha).
+    // BlindBox calls this as soon as the box opens.
+    public async void SaveChosenBuddy(string name)
     {
-        if (!CanSave() || Profile == null)
-        {
-            return;
-        }
-
-        string name = ChosenBuddyName();
-        if (Profile.buddyName == name)
+        if (Profile == null || Profile.buddyName == name)
         {
             return;
         }
 
         Profile.buddyName = name;
+        Changed?.Invoke();   // labels showing the buddy's name update straight away
+        if (!CanSave()) return;
         try
         {
             await data.SaveProfileAsync(Profile);
@@ -688,14 +699,30 @@ public class CloudSave : MonoBehaviour
         }
     }
 
-    private string ChosenBuddyName()
+    // Log Out: forget this player and put the buddy scene back to how a new
+    // player sees it (box closed, no clothes on, starter pieces on the cards)
+    public void LogOut()
     {
-        int pick = PlayerPrefs.GetInt(chosenBuddyKey, 0);
-        if (pick < 0 || pick >= buddyNames.Length)
+        TakeOffClothes();
+        GarmentColour.ShowStarters();
+        Profile = null;
+        IsLoaded = false;
+        if (FirebaseManager.Instance != null && FirebaseManager.Instance.IsSignedIn) FirebaseManager.Instance.SignOut();
+        PlayerLoaded?.Invoke();   // BlindBox closes the box again
+        Debug.Log("CloudSave: logged out");
+    }
+
+    // Sends every garment on the buddy back to its hanger card
+    private void TakeOffClothes()
+    {
+        foreach (XRSocketInteractor socket in FindObjectsByType<XRSocketInteractor>(FindObjectsInactive.Include, FindObjectsSortMode.None))
         {
-            pick = 0;
+            if (!socket.hasSelection || socket.interactionManager == null) continue;
+            foreach (var garment in socket.interactablesSelected.ToArray())
+            {
+                socket.interactionManager.SelectCancel((UnityEngine.XR.Interaction.Toolkit.Interactors.IXRSelectInteractor)socket, garment);
+            }
         }
-        return buddyNames[pick];
     }
 
     private bool CanSave()

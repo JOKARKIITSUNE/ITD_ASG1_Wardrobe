@@ -58,6 +58,13 @@ public class GarmentColour : MonoBehaviour
         CurrentChanged?.Invoke();
     }
 
+    // Back to the starter pieces (used when a different player logs in)
+    public static void ShowStarters()
+    {
+        current.Clear();
+        CurrentChanged?.Invoke();
+    }
+
     private void Awake()
     {
         if (nameLabel != null)
