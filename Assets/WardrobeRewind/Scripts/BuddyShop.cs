@@ -227,11 +227,13 @@ public class BuddyShop : MonoBehaviour
 
         if (CloudSave.Instance.BuyFood(food.id, food.price))
         {
+            AudioManager.PlaySound("coins");
             ShowToast("Bought a " + food.id + "! (x" + Count(i) + ")", food.icon);
             if (selected < 0) selected = i;
         }
         else
         {
+            AudioManager.PlaySound("nope");
             ShowToast("Not enough coins - dress " + BuddyName() + " for an occasion to earn more!", null);
         }
     }
@@ -254,6 +256,10 @@ public class BuddyShop : MonoBehaviour
         if (!CloudSave.Instance.Feed(food.id, food.hunger, food.happiness)) return;
 
         Fed?.Invoke(food.eatLine);
+        // chomp, chomp, then a happy squeak
+        AudioManager.PlaySound("chomp");
+        AudioManager.PlaySound("chomp", 0.45f);
+        AudioManager.PlaySound("buddyHappy", 1.0f);
         StartCoroutine(Munch());
     }
 

@@ -1,14 +1,490 @@
 {
-  "school_day":     { "cardId": "school_day",     "title": "School Day",       "story": "Your buddy has class. Keep it comfy and easy to move in!",      "requirements": ["Casual"],          "coins": 10, "stylePoints": 30, "rarity": "common", "weight": 10, "active": true, "happiness": 0,   "comfort": 5,   "confidence": 5,  "freshness": -5 },
-  "gym_day":        { "cardId": "gym_day",        "title": "Gym Day",          "story": "Workout time! Dress light so your buddy can move freely.",      "requirements": ["Light", "Sporty"], "coins": 10, "stylePoints": 30, "rarity": "common", "weight": 10, "active": true, "happiness": 5,   "comfort": 0,   "confidence": 10, "freshness": -20 },
-  "rainy_day":      { "cardId": "rainy_day",      "title": "Rainy Day",        "story": "It's pouring outside. Add an outer layer to stay dry and cosy.", "requirements": ["Outer", "Warm"],   "coins": 10, "stylePoints": 30, "rarity": "common", "weight": 10, "active": true, "happiness": -5,  "comfort": 10,  "confidence": 0,  "freshness": -10 },
-  "interview":      { "cardId": "interview",      "title": "Interview",        "story": "Big day! Help your buddy look sharp and smart.",                "requirements": ["Formal"],          "coins": 20, "stylePoints": 50, "rarity": "rare",   "weight": 4,  "active": true, "happiness": -10, "comfort": 0,   "confidence": 20, "freshness": 0 },
-  "dinner_out":     { "cardId": "dinner_out",     "title": "Dinner Out",       "story": "Dinner with friends tonight. Dress up, but stay cool.",         "requirements": ["Formal", "Light"], "coins": 20, "stylePoints": 50, "rarity": "rare",   "weight": 4,  "active": true, "happiness": 15,  "comfort": 0,   "confidence": 5,  "freshness": 0 },
-  "beach_trip":     { "cardId": "beach_trip",     "title": "Beach Trip",       "story": "Sun's out! Keep it light and breezy for the beach.",            "requirements": ["Light", "Casual"], "coins": 10, "stylePoints": 30, "rarity": "common", "weight": 10, "active": true, "happiness": 15,  "comfort": 0,   "confidence": 0,  "freshness": -10 },
-  "park_picnic":    { "cardId": "park_picnic",    "title": "Park Picnic",      "story": "A lazy afternoon in the park. Comfy clothes only!",             "requirements": ["Casual"],          "coins": 10, "stylePoints": 30, "rarity": "common", "weight": 10, "active": true, "happiness": 10,  "comfort": 10,  "confidence": 0,  "freshness": 0 },
-  "chilly_morning": { "cardId": "chilly_morning", "title": "Chilly Morning",   "story": "Brr, the aircon is on full blast. Layer up!",                   "requirements": ["Warm", "Outer"],   "coins": 10, "stylePoints": 30, "rarity": "common", "weight": 10, "active": true, "happiness": -5,  "comfort": 15,  "confidence": 0,  "freshness": 0 },
-  "sports_day":     { "cardId": "sports_day",     "title": "Sports Day",       "story": "Race day at school! Sporty shoes are a must.",                  "requirements": ["Sporty"],          "coins": 10, "stylePoints": 30, "rarity": "common", "weight": 10, "active": true, "happiness": 5,   "comfort": 0,   "confidence": 10, "freshness": -15 },
-  "hiking_trip":    { "cardId": "hiking_trip",    "title": "Hiking Trip",      "story": "Trails and fresh air. Go sporty, but bring something warm.",    "requirements": ["Sporty", "Warm"],  "coins": 15, "stylePoints": 40, "rarity": "common", "weight": 8,  "active": true, "happiness": 10,  "comfort": 0,   "confidence": 5,  "freshness": -15 },
-  "concert_night":  { "cardId": "concert_night",  "title": "Concert Night",    "story": "Front row seats! Stand out, but stay comfy for the crowd.",     "requirements": ["Casual", "Outer"], "coins": 20, "stylePoints": 50, "rarity": "rare",   "weight": 4,  "active": true, "happiness": 20,  "comfort": 0,   "confidence": 0,  "freshness": -10 },
-  "grad_party":     { "cardId": "grad_party",     "title": "Graduation Party", "story": "A big celebration! Dress your sharpest for the photos.",        "requirements": ["Formal", "Warm"],  "coins": 25, "stylePoints": 60, "rarity": "rare",   "weight": 3,  "active": true, "happiness": 20,  "comfort": 0,   "confidence": 10, "freshness": 0 }
+  "school_day": {
+    "cardId": "school_day",
+    "title": "School Day",
+    "story": "Your buddy has class. Keep it comfy and easy to move in!",
+    "requirements": [
+      "Casual"
+    ],
+    "coins": 10,
+    "stylePoints": 30,
+    "rarity": "common",
+    "weight": 10,
+    "active": true,
+    "happiness": 0,
+    "comfort": 5,
+    "confidence": 5,
+    "freshness": -5,
+    "morning": "{buddy} catches the bus to school.",
+    "evening": "Homework done, {buddy} flops onto the bed.",
+    "twists": [
+      {
+        "text": "Surprise PE lesson!",
+        "tag": "Sporty",
+        "good": "{buddy} ran laps easily in the {item}.",
+        "bad": "{buddy} had to run in stiff clothes... ouch.",
+        "stat": "comfort",
+        "amount": 10,
+        "fx": ""
+      },
+      {
+        "text": "Class photo day!",
+        "tag": "Casual",
+        "good": "{buddy} looked relaxed and happy in the {item}.",
+        "bad": "{buddy} looked way too dressed up for class.",
+        "stat": "confidence",
+        "amount": 10,
+        "fx": ""
+      }
+    ],
+    "scene": "School"
+  },
+  "gym_day": {
+    "cardId": "gym_day",
+    "title": "Gym Day",
+    "story": "Workout time! Dress light so your buddy can move freely.",
+    "requirements": [
+      "Light",
+      "Sporty"
+    ],
+    "coins": 10,
+    "stylePoints": 30,
+    "rarity": "common",
+    "weight": 10,
+    "active": true,
+    "happiness": 5,
+    "comfort": 0,
+    "confidence": 10,
+    "freshness": -20,
+    "morning": "{buddy} stretches at the gym entrance.",
+    "evening": "{buddy} sips a cold drink after a big workout.",
+    "twists": [
+      {
+        "text": "Treadmill time!",
+        "tag": "Sporty",
+        "good": "The {item} kept {buddy} bouncy and fast.",
+        "bad": "{buddy} tripped over a stiff outfit...",
+        "stat": "comfort",
+        "amount": 10,
+        "fx": ""
+      },
+      {
+        "text": "The gym is so hot today!",
+        "tag": "Light",
+        "good": "{buddy} stayed cool in the {item}.",
+        "bad": "{buddy} is sweating buckets...",
+        "stat": "freshness",
+        "amount": 10,
+        "fx": "heat"
+      }
+    ],
+    "scene": "Gym"
+  },
+  "rainy_day": {
+    "cardId": "rainy_day",
+    "title": "Rainy Day",
+    "story": "It's pouring outside. Add an outer layer to stay dry and cosy.",
+    "requirements": [
+      "Outer",
+      "Warm"
+    ],
+    "coins": 10,
+    "stylePoints": 30,
+    "rarity": "common",
+    "weight": 10,
+    "active": true,
+    "happiness": -5,
+    "comfort": 10,
+    "confidence": 0,
+    "freshness": -10,
+    "morning": "Pitter-patter! {buddy} looks out at the grey sky.",
+    "evening": "{buddy} dries off with a warm cup of Milo.",
+    "twists": [
+      {
+        "text": "Sudden downpour!",
+        "tag": "Outer",
+        "good": "{buddy} zipped up the {item} and stayed dry.",
+        "bad": "{buddy} got soaked to the fur...",
+        "stat": "freshness",
+        "amount": 10,
+        "fx": "rain"
+      },
+      {
+        "text": "A cold wind blows!",
+        "tag": "Warm",
+        "good": "The {item} kept {buddy} cosy.",
+        "bad": "{buddy} is shivering...",
+        "stat": "comfort",
+        "amount": 10,
+        "fx": "wind"
+      }
+    ],
+    "scene": "Street"
+  },
+  "interview": {
+    "cardId": "interview",
+    "title": "Interview",
+    "story": "Big day! Help your buddy look sharp and smart.",
+    "requirements": [
+      "Formal"
+    ],
+    "coins": 20,
+    "stylePoints": 50,
+    "rarity": "rare",
+    "weight": 4,
+    "active": true,
+    "happiness": -10,
+    "comfort": 0,
+    "confidence": 20,
+    "freshness": 0,
+    "morning": "{buddy} practises answers in the mirror.",
+    "evening": "{buddy} waits for the call... fingers crossed!",
+    "twists": [
+      {
+        "text": "The boss shakes {buddy}'s paw!",
+        "tag": "Formal",
+        "good": "The {item} made a great first impression.",
+        "bad": "The boss raised an eyebrow at the casual look...",
+        "stat": "confidence",
+        "amount": 10,
+        "fx": ""
+      },
+      {
+        "text": "A long wait in the icy lobby.",
+        "tag": "Warm",
+        "good": "The {item} kept {buddy} warm in the aircon.",
+        "bad": "{buddy} shivered through the wait...",
+        "stat": "comfort",
+        "amount": 10,
+        "fx": "wind"
+      }
+    ],
+    "scene": "City"
+  },
+  "dinner_out": {
+    "cardId": "dinner_out",
+    "title": "Dinner Out",
+    "story": "Dinner with friends tonight. Dress up, but stay cool.",
+    "requirements": [
+      "Formal",
+      "Light"
+    ],
+    "coins": 20,
+    "stylePoints": 50,
+    "rarity": "rare",
+    "weight": 4,
+    "active": true,
+    "happiness": 15,
+    "comfort": 0,
+    "confidence": 5,
+    "freshness": 0,
+    "morning": "{buddy} books a table for tonight.",
+    "evening": "Full and happy, {buddy} waddles home.",
+    "twists": [
+      {
+        "text": "Fancy restaurant photo!",
+        "tag": "Formal",
+        "good": "{buddy} looked sharp in the {item}.",
+        "bad": "{buddy} felt underdressed...",
+        "stat": "confidence",
+        "amount": 10,
+        "fx": ""
+      },
+      {
+        "text": "Spicy food alert!",
+        "tag": "Light",
+        "good": "The {item} kept {buddy} cool through the chilli.",
+        "bad": "{buddy} got all hot and sweaty...",
+        "stat": "freshness",
+        "amount": 10,
+        "fx": "heat"
+      }
+    ],
+    "scene": "City"
+  },
+  "beach_trip": {
+    "cardId": "beach_trip",
+    "title": "Beach Trip",
+    "story": "Sun's out! Keep it light and breezy for the beach.",
+    "requirements": [
+      "Light",
+      "Casual"
+    ],
+    "coins": 10,
+    "stylePoints": 30,
+    "rarity": "common",
+    "weight": 10,
+    "active": true,
+    "happiness": 15,
+    "comfort": 0,
+    "confidence": 0,
+    "freshness": -10,
+    "morning": "{buddy} arrives at the beach! The sand is warm.",
+    "evening": "{buddy} watches the sunset with a coconut.",
+    "twists": [
+      {
+        "text": "Scorching sun!",
+        "tag": "Light",
+        "good": "{buddy} stayed cool in the {item}.",
+        "bad": "{buddy} is melting in the heat...",
+        "stat": "comfort",
+        "amount": 10,
+        "fx": "heat"
+      },
+      {
+        "text": "Sandcastle contest!",
+        "tag": "Casual",
+        "good": "{buddy} dug happily in the {item}.",
+        "bad": "{buddy} was scared of getting sand on fancy clothes...",
+        "stat": "happiness",
+        "amount": 10,
+        "fx": ""
+      }
+    ],
+    "scene": "Beach"
+  },
+  "park_picnic": {
+    "cardId": "park_picnic",
+    "title": "Park Picnic",
+    "story": "A lazy afternoon in the park. Comfy clothes only!",
+    "requirements": [
+      "Casual"
+    ],
+    "coins": 10,
+    "stylePoints": 30,
+    "rarity": "common",
+    "weight": 10,
+    "active": true,
+    "happiness": 10,
+    "comfort": 10,
+    "confidence": 0,
+    "freshness": 0,
+    "morning": "{buddy} spreads a picnic mat under a tree.",
+    "evening": "{buddy} naps in the shade.",
+    "twists": [
+      {
+        "text": "Frisbee with friends!",
+        "tag": "Casual",
+        "good": "{buddy} ran around freely in the {item}.",
+        "bad": "{buddy} couldn't run well in stiff clothes.",
+        "stat": "happiness",
+        "amount": 10,
+        "fx": ""
+      },
+      {
+        "text": "Ants on the mat!",
+        "tag": "Sporty",
+        "good": "{buddy} hopped away fast in the {item}!",
+        "bad": "{buddy} got nibbled... ouch!",
+        "stat": "comfort",
+        "amount": 10,
+        "fx": ""
+      }
+    ],
+    "scene": "Park"
+  },
+  "chilly_morning": {
+    "cardId": "chilly_morning",
+    "title": "Chilly Morning",
+    "story": "Brr, the aircon is on full blast. Layer up!",
+    "requirements": [
+      "Warm",
+      "Outer"
+    ],
+    "coins": 10,
+    "stylePoints": 30,
+    "rarity": "common",
+    "weight": 10,
+    "active": true,
+    "happiness": -5,
+    "comfort": 15,
+    "confidence": 0,
+    "freshness": 0,
+    "morning": "Brr! {buddy} steps into the freezing aircon.",
+    "evening": "{buddy} warms up under a blanket.",
+    "twists": [
+      {
+        "text": "The aircon gets even colder!",
+        "tag": "Warm",
+        "good": "The {item} kept {buddy} toasty.",
+        "bad": "{buddy} is shivering...",
+        "stat": "comfort",
+        "amount": 10,
+        "fx": "wind"
+      },
+      {
+        "text": "Icy wind outside!",
+        "tag": "Outer",
+        "good": "{buddy} pulled the {item} on tight.",
+        "bad": "The wind went right through {buddy}'s clothes...",
+        "stat": "happiness",
+        "amount": 10,
+        "fx": "wind"
+      }
+    ],
+    "scene": "Street"
+  },
+  "sports_day": {
+    "cardId": "sports_day",
+    "title": "Sports Day",
+    "story": "Race day at school! Sporty shoes are a must.",
+    "requirements": [
+      "Sporty"
+    ],
+    "coins": 10,
+    "stylePoints": 30,
+    "rarity": "common",
+    "weight": 10,
+    "active": true,
+    "happiness": 5,
+    "comfort": 0,
+    "confidence": 10,
+    "freshness": -15,
+    "morning": "{buddy} warms up at the starting line.",
+    "evening": "{buddy} shows off a shiny medal.",
+    "twists": [
+      {
+        "text": "Ready, set, GO!",
+        "tag": "Sporty",
+        "good": "{buddy} zoomed ahead in the {item}!",
+        "bad": "{buddy} slipped at the start...",
+        "stat": "confidence",
+        "amount": 10,
+        "fx": ""
+      },
+      {
+        "text": "Midday sun on the track!",
+        "tag": "Light",
+        "good": "The {item} kept {buddy} cool.",
+        "bad": "{buddy} overheated...",
+        "stat": "freshness",
+        "amount": 10,
+        "fx": "heat"
+      }
+    ],
+    "scene": "School"
+  },
+  "hiking_trip": {
+    "cardId": "hiking_trip",
+    "title": "Hiking Trip",
+    "story": "Trails and fresh air. Go sporty, but bring something warm.",
+    "requirements": [
+      "Sporty",
+      "Warm"
+    ],
+    "coins": 15,
+    "stylePoints": 40,
+    "rarity": "common",
+    "weight": 8,
+    "active": true,
+    "happiness": 10,
+    "comfort": 0,
+    "confidence": 5,
+    "freshness": -15,
+    "morning": "{buddy} laces up at the trailhead.",
+    "evening": "{buddy} enjoys the view from the top.",
+    "twists": [
+      {
+        "text": "A steep, rocky climb!",
+        "tag": "Sporty",
+        "good": "The {item} kept {buddy} steady.",
+        "bad": "{buddy} slipped on the rocks...",
+        "stat": "comfort",
+        "amount": 10,
+        "fx": ""
+      },
+      {
+        "text": "Chilly breeze at the summit!",
+        "tag": "Warm",
+        "good": "The {item} kept {buddy} warm.",
+        "bad": "{buddy} shivered at the top...",
+        "stat": "happiness",
+        "amount": 10,
+        "fx": "wind"
+      }
+    ],
+    "scene": "Park"
+  },
+  "concert_night": {
+    "cardId": "concert_night",
+    "title": "Concert Night",
+    "story": "Front row seats! Stand out, but stay comfy for the crowd.",
+    "requirements": [
+      "Casual",
+      "Outer"
+    ],
+    "coins": 20,
+    "stylePoints": 50,
+    "rarity": "rare",
+    "weight": 4,
+    "active": true,
+    "happiness": 20,
+    "comfort": 0,
+    "confidence": 0,
+    "freshness": -10,
+    "morning": "{buddy} queues outside the hall.",
+    "evening": "{buddy} hums the songs all the way home.",
+    "twists": [
+      {
+        "text": "Freezing aircon in the hall!",
+        "tag": "Outer",
+        "good": "{buddy} zipped up the {item}.",
+        "bad": "{buddy} shivered between songs...",
+        "stat": "comfort",
+        "amount": 10,
+        "fx": "wind"
+      },
+      {
+        "text": "Dancing in the crowd!",
+        "tag": "Casual",
+        "good": "{buddy} danced all night in the {item}.",
+        "bad": "{buddy} could barely move in stiff clothes...",
+        "stat": "happiness",
+        "amount": 10,
+        "fx": ""
+      }
+    ],
+    "scene": "City"
+  },
+  "grad_party": {
+    "cardId": "grad_party",
+    "title": "Graduation Party",
+    "story": "A big celebration! Dress your sharpest for the photos.",
+    "requirements": [
+      "Formal",
+      "Warm"
+    ],
+    "coins": 25,
+    "stylePoints": 60,
+    "rarity": "rare",
+    "weight": 3,
+    "active": true,
+    "happiness": 20,
+    "comfort": 0,
+    "confidence": 10,
+    "freshness": 0,
+    "morning": "{buddy} dresses up for the big celebration.",
+    "evening": "{buddy} hugs everyone goodbye.",
+    "twists": [
+      {
+        "text": "Group photo!",
+        "tag": "Formal",
+        "good": "{buddy} looked picture-perfect in the {item}.",
+        "bad": "{buddy} looked too casual for the photo...",
+        "stat": "confidence",
+        "amount": 10,
+        "fx": ""
+      },
+      {
+        "text": "Party in the chilly ballroom!",
+        "tag": "Warm",
+        "good": "The {item} kept {buddy} cosy.",
+        "bad": "{buddy} shivered on the dance floor...",
+        "stat": "comfort",
+        "amount": 10,
+        "fx": "wind"
+      }
+    ],
+    "scene": "City"
+  }
 }

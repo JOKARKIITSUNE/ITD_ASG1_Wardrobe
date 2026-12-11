@@ -140,6 +140,7 @@ public class ClothesCapture : MonoBehaviour
     // Shutter: keep the detected colour and open the Edit screen
     public void TakeCapture()
     {
+        AudioManager.PlaySound("shutter");
         OpenEdit(detected);
     }
 
@@ -221,10 +222,12 @@ public class ClothesCapture : MonoBehaviour
         if (item.loaded)
         {
             GarmentColour.Show(g.id, item.itemId);   // show it on its card straight away
+            AudioManager.PlaySound("saved");
             ShowToast(item.name + " added to your " + CardName(g.slot) + " card!");
         }
         else
         {
+            AudioManager.PlaySound("saved");
             ShowToast("Saved! Your " + CardName(g.slot) + " card is full (3/3). Swap it in from Wardrobe.");
         }
     }

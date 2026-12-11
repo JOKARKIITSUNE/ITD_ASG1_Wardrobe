@@ -80,6 +80,7 @@ public class OccasionCardView : MonoBehaviour
         if (problem != null)
         {
             spinning = false;
+            AudioManager.PlaySound("nope");
             storyText.text = problem;
             return;
         }
@@ -100,6 +101,7 @@ public class OccasionCardView : MonoBehaviour
         while (t < spinTime)
         {
             titleText.text = pool[Random.Range(0, pool.Count)].title;
+            AudioManager.PlaySound("rollTick");   // slot-machine ticks
             yield return new WaitForSeconds(step);
             t += step;
             step *= 1.12f;
@@ -107,6 +109,9 @@ public class OccasionCardView : MonoBehaviour
 
         spinning = false;
         Refresh();
+        // ding when it lands, extra shimmer for a rare event
+        bool rareRoll = CloudSave.Instance.TodayOccasion != null && CloudSave.Instance.TodayOccasion.rarity == "rare";
+        AudioManager.PlaySound(rareRoll ? "rollRare" : "rollLand");
         yield return Pop(CloudSave.Instance.TodayOccasion != null && CloudSave.Instance.TodayOccasion.rarity == "rare");
     }
 

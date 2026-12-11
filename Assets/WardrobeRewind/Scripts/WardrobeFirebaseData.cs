@@ -87,6 +87,7 @@ public class StyleWeekData
     public List<string> wornItemIds = new List<string>();
     public List<int> dayStars = new List<int>();   // 1-3 stars per finished day
     public List<string> dayOutfits = new List<string>();   // item ids worn each day, comma separated
+    public List<string> dayHighlights = new List<string>();   // what happened in each day's story
     public int stylePoints;
     public bool completed;
     public long updatedAtUtcMs;
@@ -110,6 +111,26 @@ public class OccasionData
     public int comfort;
     public int confidence;
     public int freshness;
+    // The day story after Ready: morning line, a midday twist that checks the outfit, evening line
+    public string morning;
+    public string evening;
+    public StoryTwist[] twists;
+    public string scene;   // which drawn place the day story shows: School, Gym, Beach, Park, Street, City
+}
+
+// One thing that can happen in the middle of the day, e.g. "Scorching sun!".
+// If the buddy wears something with this tag the "good" line plays and the stat
+// goes up by amount, otherwise the "bad" line plays and it goes down.
+[Serializable]
+public class StoryTwist
+{
+    public string text;
+    public string tag;
+    public string good;
+    public string bad;
+    public string stat = "comfort";   // comfort / happiness / confidence / freshness
+    public int amount = 10;
+    public string fx;   // effect over the scene at midday: rain, wind, heat (or empty)
 }
 
 /// <summary>Stores player data under /users/{uid}; do not store private data at a shared root.</summary>

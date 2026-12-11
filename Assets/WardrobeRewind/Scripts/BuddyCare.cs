@@ -34,6 +34,7 @@ public class BuddyCare : MonoBehaviour
     // Pet button
     public void Pet()
     {
+        AudioManager.PlaySound("pet");   // happy squeak
         if (CloudSave.Instance != null)
         {
             CloudSave.Instance.Pet();
@@ -51,6 +52,26 @@ public class BuddyCare : MonoBehaviour
         {
             speechText.text = hungryLine;
         }
+    }
+
+    // Day story: the buddy plays an animation (Hop / Wave) and says a line
+    public void React(string trigger, string line)
+    {
+        foreach (Animator model in models)
+        {
+            if (model != null && model.isActiveAndEnabled && !string.IsNullOrEmpty(trigger)) model.SetTrigger(trigger);
+        }
+        if (speechText != null && !string.IsNullOrEmpty(line)) speechText.text = line;
+    }
+
+    // The visible buddy's body (parent of its Model), for code-driven wiggles
+    public Transform ActiveBody()
+    {
+        foreach (Animator model in models)
+        {
+            if (model != null && model.isActiveAndEnabled) return model.transform.parent;
+        }
+        return null;
     }
 
     // A snack was eaten: hop and say the snack's line

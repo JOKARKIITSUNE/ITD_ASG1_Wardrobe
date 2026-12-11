@@ -80,6 +80,12 @@ public class BlindBox : MonoBehaviour
     // Called by the Animation Event at the start of the Open animation
     public void RevealBuddy()
     {
+        // lid creaks open, magic sparkle, then a happy jingle
+        AudioManager.PlaySound("boxOpen");
+        AudioManager.PlaySound("reveal", 0.25f);
+        AudioManager.PlaySound("revealJingle", 0.9f);
+        AudioManager.PlaySound("buddyHappy", 1.4f);
+
         int pick = Random.Range(0, buddies.Length);
 
         if (forceBuddy >= 0 && forceBuddy < buddies.Length)

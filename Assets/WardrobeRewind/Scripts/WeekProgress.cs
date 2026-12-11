@@ -46,6 +46,10 @@ public class WeekProgress : MonoBehaviour
     [SerializeField]
     private WeekSummaryView weekSummary;
 
+    // Plays the buddy's day (morning, midday twist, evening) before the pop-up
+    [SerializeField]
+    private DayStory dayStory;
+
     [Header("Toast (e.g. \"Roll today's event first!\")")]
     [SerializeField]
     private GameObject toast;
@@ -58,6 +62,10 @@ public class WeekProgress : MonoBehaviour
 
     [SerializeField]
     private string rollFirstMessage = "Roll today's event on the card first!";
+
+    // Gen-AI (Claude): shown when Ready is pressed without a top and bottom on
+    [SerializeField]
+    private string needClothesMessage = "{buddy} can't go out like that! Put on a top and a bottom first.";
 
     [Header("Rewards (per outfit)")]
     [SerializeField]
@@ -114,6 +122,7 @@ public class WeekProgress : MonoBehaviour
     };
 
     private int currentDay = 1;
+    private int pendingStars = 3;
     private Coroutine toastRoutine;
 
     private void Start()
@@ -157,7 +166,7 @@ public class WeekProgress : MonoBehaviour
     // Ready! button on the buddy
     public void CompleteDay()
     {
-        if (outfitCompletePopup.activeSelf)
+        if (outfitCompletePopup.activeSelf || (dayStory != null && dayStory.IsPlaying))
         {
             return;
         }
@@ -168,7 +177,16 @@ public class WeekProgress : MonoBehaviour
         OccasionData occasion = save != null ? save.TodayOccasion : null;
         if (save != null && save.Pool.Count > 0 && occasion == null)
         {
+            AudioManager.PlaySound("nope");
             ShowToast(rollFirstMessage);
+            return;
+        }
+
+        // Gen-AI (Claude): no going out without a top and a bottom
+        if (save != null && save.IsLoaded && !save.HasBasicOutfit())
+        {
+            AudioManager.PlaySound("nope");
+            ShowToast(needClothesMessage.Replace("{buddy}", save.BuddyName));
             return;
         }
 
@@ -183,8 +201,14 @@ public class WeekProgress : MonoBehaviour
         if (occasion != null && save != null)
         {
             var missing = new System.Collections.Generic.List<string>();
-            stars = save.ScoreOutfit(occasion, missing);
+            var clashes = new System.Collections.Generic.List<string>();
+            stars = save.ScoreOutfit(occasion, missing, clashes);
             string buddy = buddyName;
+
+            // Gen-AI (Claude): the message says what was missing and what clashed
+            string reason = "";
+            if (missing.Count > 0) reason += occasion.title + " wanted something " + string.Join(" + ", missing) + ". ";
+            if (clashes.Count > 0) reason += string.Join(", ", clashes) + " didn't suit it.";
 
             if (stars == 3)
             {
@@ -193,13 +217,13 @@ public class WeekProgress : MonoBehaviour
             }
             else if (stars == 2)
             {
-                completeMessageText.text = "Nice! " + occasion.title + " also wanted something " + string.Join(" + ", missing) + ".";
+                completeMessageText.text = "Nice! " + reason.Trim();
             }
             else
             {
                 coins /= 2;
                 stylePoints /= 2;
-                completeMessageText.text = "Hmm, " + occasion.title + " needed something " + string.Join(" + ", missing) + ".";
+                completeMessageText.text = "Hmm... " + reason.Trim();
             }
         }
         if (save != null) save.SaveDayStars(stars);
@@ -208,6 +232,10 @@ public class WeekProgress : MonoBehaviour
         {
             starImages[i].color = i < stars ? Color.white : starOffColor;
         }
+        pendingStars = stars;
+
+        // The day story picks today's twist and saves it before the rewards are saved
+        bool storyPlaying = dayStory != null && dayStory.Begin(occasion, ShowRecap);
 
         // The event changes the buddy's stats (shown on the third chip)
         string effect = save != null ? save.ApplyEventEffects(occasion, stars) : null;
@@ -243,8 +271,15 @@ public class WeekProgress : MonoBehaviour
             nextButtonText.text = "See my week!";
         }
 
-        outfitCompletePopup.SetActive(true);
+        if (!storyPlaying) ShowRecap();
         Debug.Log("Day " + currentDay + " complete");
+    }
+
+    // The recap pop-up (after the day story, or straight away without one)
+    private void ShowRecap()
+    {
+        AudioManager.PlaySound("stars" + pendingStars);   // jingle per star result
+        outfitCompletePopup.SetActive(true);
     }
 
     // Next button on the pop-up
@@ -266,6 +301,7 @@ public class WeekProgress : MonoBehaviour
             }
             hud.SetActive(false);
             endScreen.SetActive(true);
+            AudioManager.PlaySound("weekComplete");   // big fanfare
             Debug.Log("Style Week complete");
         }
         else

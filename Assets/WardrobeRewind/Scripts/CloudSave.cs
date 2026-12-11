@@ -354,9 +354,26 @@ public class CloudSave : MonoBehaviour
         return worn;
     }
 
+    // Gen-AI (Claude): Ready needs at least a top and a bottom on the buddy
+    public bool HasBasicOutfit()
+    {
+        List<WardrobeItemData> worn = WornItems();
+        return worn.Exists(i => i.slot == "Top") && worn.Exists(i => i.slot == "Bottom");
+    }
+
+    // Gen-AI (Claude): tags that work against each other. Wearing the opposite
+    // of what the event wants (e.g. Warm boots to a Light beach trip) clashes.
+    private static readonly Dictionary<string, string> Opposite = new Dictionary<string, string>
+    {
+        { "Light", "Warm" }, { "Warm", "Light" },
+        { "Formal", "Sporty" }, { "Sporty", "Formal" },
+    };
+
     // Ready: 3 stars if every requirement is met, 2 if some, 1 if none.
     // A requirement is met by a worn garment with that tag (or that slot, e.g. "Outer").
-    public int ScoreOutfit(OccasionData occasion, List<string> missing)
+    // Gen-AI (Claude): each piece that clashes with the event takes off a star
+    // (never below 1), so clothes have downsides as well as upsides.
+    public int ScoreOutfit(OccasionData occasion, List<string> missing, List<string> clashes = null)
     {
         if (occasion == null || occasion.requirements == null || occasion.requirements.Length == 0) return 3;
         List<WardrobeItemData> worn = WornItems();
@@ -366,8 +383,22 @@ public class CloudSave : MonoBehaviour
             bool ok = worn.Exists(i => i.slot == need || (i.tags != null && i.tags.Contains(need)));
             if (ok) met++; else missing?.Add(need);
         }
-        if (met == occasion.requirements.Length) return 3;
-        return met > 0 ? 2 : 1;
+        int stars = met == occasion.requirements.Length ? 3 : (met > 0 ? 2 : 1);
+
+        foreach (WardrobeItemData item in worn)
+        {
+            if (item.tags == null) continue;
+            foreach (string need in occasion.requirements)
+            {
+                if (Opposite.TryGetValue(need, out string bad) && item.tags.Contains(bad))
+                {
+                    clashes?.Add(item.name + " (too " + bad + ")");
+                    stars--;
+                    break;
+                }
+            }
+        }
+        return Mathf.Max(1, stars);
     }
 
     // Ready: the event changes the buddy's stats. Good effects scale with the
@@ -402,6 +433,49 @@ public class CloudSave : MonoBehaviour
     private static int Scale(int effect, int stars)
     {
         return effect > 0 ? Mathf.RoundToInt(effect * stars / 3f) : effect;
+    }
+
+    // Day story: the worn piece with this tag (or in this slot, e.g. "Outer"), or null
+    public WardrobeItemData WornItemWithTag(string tag)
+    {
+        return WornItems().Find(i => i.slot == tag || (i.tags != null && i.tags.Contains(tag)));
+    }
+
+    // Day story: the midday twist moves one need up or down. Returns e.g. "+10 Comfort"
+    public string ChangeStat(string stat, int amount)
+    {
+        if (Buddy == null) Buddy = new BuddyStateData();
+        string label;
+        switch ((stat ?? "").ToLower())
+        {
+            case "happiness":
+                Buddy.happiness = Mathf.Clamp(Buddy.happiness + amount, 0f, 100f);
+                label = "Happiness";
+                break;
+            case "confidence":
+                Buddy.confidence = Mathf.Clamp(Buddy.confidence + amount, 0f, 100f);
+                label = "Confidence";
+                break;
+            case "freshness":
+                Buddy.freshness = Mathf.Clamp(Buddy.freshness + amount, 0f, 100f);
+                label = "Freshness";
+                break;
+            default:
+                Buddy.comfort = Mathf.Clamp(Buddy.comfort + amount, 0f, 100f);
+                label = "Comfort";
+                break;
+        }
+        Changed?.Invoke();
+        SaveBuddy();
+        return (amount >= 0 ? "+" : "") + amount + " " + label;
+    }
+
+    // Day story: remembers what happened today (saved with the week on Ready)
+    public void SaveDayHighlight(string line)
+    {
+        if (Week == null) return;
+        if (Week.dayHighlights == null) Week.dayHighlights = new List<string>();
+        Week.dayHighlights.Add(line);
     }
 
     // Pet button: a little happiness boost, plus +1 coin a few times a day

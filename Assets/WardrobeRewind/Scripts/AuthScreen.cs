@@ -141,12 +141,14 @@ public class AuthScreen : MonoBehaviour
     {
         SetBusy(false);
         ShowStatus("", false);
+        AudioManager.PlaySound("loginOk");
         onSuccess.Invoke();
     }
 
     private void Fail(Exception e)
     {
         SetBusy(false);
+        AudioManager.PlaySound("loginFail");
         ShowStatus(Message(e), true);
     }
 
