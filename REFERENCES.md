@@ -31,8 +31,6 @@ The 8-bit scene on the day story card (art drawn by us in Figma): sky, sun and m
 - 2-REC/unity-parallax-scrolling: https://github.com/2-REC/unity-parallax-scrolling
 - Unity Manual: Coroutines. Scripting API: Vector2.Lerp, Color.Lerp, Mathf.SmoothStep
 
-Six of the places (Office, Restaurant, Stage, Party, Mountain, Field: `Assets/WardrobeRewind/UI/DayScenes/` and the "Day Story Scenes" page in Figma) were drawn by Claude in the same palette and style as our original six.
-
 ### WeekScreen.cs
 The Week tab: one row per day with the event, its stars and that day's story highlight, plus weekly totals.
 - Unity UI manual, Image: https://docs.unity3d.com/Packages/com.unity.ugui@1.0/manual/script-Image.html
