@@ -53,7 +53,21 @@ The Snack Shop and Feed sheets from the Figma mockups: buy snacks with coins, fe
 - Unity Manual: Button OnClick events, CanvasGroup
 
 ### CloudSave.cs
-Saves the player's progress to Firebase under `users/{uid}`: profile, buddy (coins, Style Points, stats, Fetch best score), week, inventory and wardrobe. Also holds outfit scoring, levels, rewards and the shop logic.
+Saves the player's progress to Firebase under `users/{uid}`: profile, buddy (coins, Style Points, stats, Fetch best score), week, inventory and wardrobe. Also holds outfit scoring, levels, rewards, the shop logic, receiving gifts (`ReceiveGift`) and applying admin edits from the website (the `Admin...` methods).
+
+### GiftInbox.cs
+Listens to `users/{uid}/inbox` while a player is logged in. Each new entry from the admin website (a gift of coins or snacks, an edit to coins, style points, needs, snacks or the week day, or clothing to add or remove) is applied once, marked claimed, and shown in a pop-up (`Screens/InboxPopup`, styled like the shop toast).
+- Firebase docs, "Work with Lists of Data on Unity" (ChildAdded): https://firebase.google.com/docs/database/unity/retrieve-data
+
+### Admin website (`Web/`)
+The admin panel for the DDA, made by Claude: log in (admins only, from `/admins/{uid}`), edit the daily events live (`/occasions`), view players and their wardrobes, send gifts, edit a player (coins, style points, needs, snacks, week day) and give or remove clothing, and stats. Gifts and edits go to the player's inbox and the game applies them, so an open game never overwrites them. Also `Web/database.rules.json` (database rules and indexes) and `Web/firebase.json` (Firebase Hosting). It uses the game's snack icons and day-scene art. The layout (sidebar, tables, stat strip) follows the style of these live admin dashboards:
+- satnaing, shadcn-admin (MIT): https://github.com/satnaing/shadcn-admin
+- Plausible Analytics live demo dashboard: https://plausible.io/plausible.io
+- Firebase docs, "Get Started with Firebase Authentication on Websites": https://firebase.google.com/docs/auth/web/start
+- Firebase docs, "Read and Write Data on the Web" and "Work with Lists of Data on the Web": https://firebase.google.com/docs/database/web/read-and-write
+- Firebase docs, "Understand Firebase Realtime Database Security Rules": https://firebase.google.com/docs/database/security
+- Firebase docs, "Get started with Firebase Hosting": https://firebase.google.com/docs/hosting/quickstart
+- MDN, `<dialog>` element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog
 
 ### WardrobeCard.cs
 The Wardrobe card: the four hanger setups (Top, Bottom, Outer, Shoes) in one spot, showing one type at a time.

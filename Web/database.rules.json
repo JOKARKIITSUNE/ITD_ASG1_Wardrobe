@@ -1,0 +1,39 @@
+{
+  "rules": {
+    "admins": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": false
+      }
+    },
+    "occasions": {
+      ".read": "auth != null",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      "$cardId": {
+        ".validate": "newData.hasChildren(['title']) && newData.child('title').isString() && newData.child('title').val().length <= 40"
+      }
+    },
+    "users": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".indexOn": ["buddy/stylePoints", "buddy/fetchBest"],
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "wardrobe": {
+          ".indexOn": ["slot", "timesWorn"]
+        },
+        "inbox": {
+          ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+          "$entryId": {
+            ".validate": "newData.hasChildren(['type', 'sentAtUtcMs']) && newData.child('type').isString() && newData.child('sentAtUtcMs').isNumber()",
+            "amount": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 500" },
+            "coins": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 99999" },
+            "stylePoints": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 99999" },
+            "day": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 5" },
+            "claimed": { ".validate": "newData.isBoolean()" }
+          }
+        }
+      }
+    }
+  }
+}

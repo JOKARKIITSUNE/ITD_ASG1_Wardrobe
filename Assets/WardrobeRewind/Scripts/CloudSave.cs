@@ -726,6 +726,140 @@ public class CloudSave : MonoBehaviour
         return true;
     }
 
+    // A gift from the admin website (GiftInbox): coins or snacks.
+    // Returns what was given, e.g. "+20 coins", or null if the gift isn't valid.
+    public string ReceiveGift(string type, string item, int amount)
+    {
+        if (amount <= 0 || amount > 500) return null;
+        if (Buddy == null) Buddy = new BuddyStateData();
+
+        string line;
+        if (type == "food" && !string.IsNullOrEmpty(item))
+        {
+            AddFood(item, amount);
+            line = "+" + amount + " " + item;
+            SaveInventory();
+        }
+        else
+        {
+            Buddy.coins += amount;
+            line = "+" + amount + " coins";
+        }
+        Debug.Log("CloudSave: gift received - " + line);
+
+        Changed?.Invoke();
+        SaveBuddy();
+        return line;
+    }
+
+    // ---------- Admin edits from the website (GiftInbox applies them) ----------
+    // Each Set... changes the save in memory only; call SaveAdminEdits() once afterwards.
+
+    public void AdminSetCoins(int coins)
+    {
+        if (Buddy == null) Buddy = new BuddyStateData();
+        Buddy.coins = Mathf.Clamp(coins, 0, 99999);
+    }
+
+    public void AdminSetStylePoints(int stylePoints)
+    {
+        if (Buddy == null) Buddy = new BuddyStateData();
+        Buddy.stylePoints = Mathf.Clamp(stylePoints, 0, 99999);
+        Buddy.level = LevelFor(Buddy.stylePoints);
+    }
+
+    // stat: hunger, happiness, comfort, confidence or freshness (0-100)
+    public bool AdminSetStat(string stat, float value)
+    {
+        if (Buddy == null) Buddy = new BuddyStateData();
+        value = Mathf.Clamp(value, 0f, 100f);
+        switch (stat)
+        {
+            case "hunger": Buddy.hunger = value; return true;
+            case "happiness": Buddy.happiness = value; return true;
+            case "comfort": Buddy.comfort = value; return true;
+            case "confidence": Buddy.confidence = value; return true;
+            case "freshness": Buddy.freshness = value; return true;
+        }
+        return false;
+    }
+
+    public void AdminSetFood(string id, int count)
+    {
+        if (string.IsNullOrEmpty(id)) return;
+        AddFood(id, Mathf.Clamp(count, 0, 999) - FoodCount(id));
+    }
+
+    public void AdminSetDay(int day)
+    {
+        if (Week == null) Week = NewWeek();
+        Week.day = Mathf.Clamp(day, 1, 5);
+        Week.occasionId = null;
+        Week.rerolls = 0;
+    }
+
+    // A fresh Style Week from Day 1 (the old one is not kept)
+    public void AdminResetWeek()
+    {
+        Week = NewWeek();
+    }
+
+    // A new snapped-style piece of clothing, e.g. a red Hoodie.
+    // Returns its display name, or null if the template doesn't exist.
+    public string AdminAddClothing(string template, string colorHex, string name, string tags)
+    {
+        for (int i = 0; i < Garments.GetLength(0); i++)
+        {
+            if (Garments[i, 0] != template) continue;
+            if (string.IsNullOrEmpty(colorHex) || !colorHex.StartsWith("#")) colorHex = "#" + colorHex;
+            if (!ColorUtility.TryParseHtmlString(colorHex, out _)) colorHex = Garments[i, 3];
+            var item = new WardrobeItemData
+            {
+                name = string.IsNullOrWhiteSpace(name) ? Garments[i, 1] : name.Trim(),
+                slot = Garments[i, 2],
+                template = template,
+                colorHex = colorHex.ToUpperInvariant(),
+                fabric = "Cotton",
+                pattern = "Plain",
+                tags = new List<string>((string.IsNullOrWhiteSpace(tags) ? Garments[i, 4] : tags).Split(',')).ConvertAll(t => t.Trim()).FindAll(t => t.Length > 0),
+            };
+            _ = AddSnappedItem(item);
+            return item.name;
+        }
+        return null;
+    }
+
+    // Removes a snapped piece (the 9 starter pieces can't be removed). Returns its name.
+    public string AdminRemoveClothing(string itemId)
+    {
+        WardrobeItemData item = GetItem(itemId);
+        if (item == null || !item.colourCaptured || item.itemId == item.template) return null;
+        wardrobe.Remove(itemId);
+        if (CanSave() && !itemId.StartsWith("local_")) _ = DeleteItemQuietly(itemId);
+        return item.name;
+    }
+
+    private async Task DeleteItemQuietly(string itemId)
+    {
+        try
+        {
+            await data.DeleteWardrobeItemAsync(itemId);
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning("CloudSave: could not delete item - " + e.Message);
+        }
+    }
+
+    // Saves everything an admin edit may have touched and refreshes the screens
+    public void SaveAdminEdits()
+    {
+        Changed?.Invoke();
+        SaveBuddy();
+        SaveInventory();
+        SaveWeek();
+    }
+
     // Feed: uses one snack and fills hunger and happiness. Returns false if none are left.
     public bool Feed(string id, float hunger, float happiness)
     {

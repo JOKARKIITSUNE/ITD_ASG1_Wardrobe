@@ -364,6 +364,15 @@ public class BuddyShop : MonoBehaviour
         return -1;
     }
 
+    // The icon of a snack by its id (GiftInbox uses it for gifted snacks)
+    public Sprite IconFor(string id)
+    {
+        if (foods == null) return null;
+        foreach (Food food in foods)
+            if (food != null && food.id == id) return food.icon;
+        return null;
+    }
+
     private string BuddyName()
     {
         return CloudSave.Instance != null ? CloudSave.Instance.BuddyName : "Your buddy";

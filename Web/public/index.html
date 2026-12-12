@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wardrobe Rewind Admin</title>
+  <link rel="icon" href="img/icons/Icon_Gift.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Icons (simple line icons, drawn for this site) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-overview" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-events" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-players" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-5.5"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8S10 3 7.5 4 9 8 12 8zm0 0s2-5 4.5-4S15 8 12 8z"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 17l5-5-5-5M15 12H3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <!-- ===== Loading ===== -->
+  <div id="bootView" class="boot">
+    <div class="spinner" aria-hidden="true"></div>
+  </div>
+  <!-- Browsers don't run the site's code from a file opened directly, so say how to open it -->
+  <script>
+    if (location.protocol === "file:") {
+      document.getElementById("bootView").innerHTML =
+        '<div class="card" style="max-width:420px"><div class="card-body">' +
+        '<h1>Open this through a web server</h1>' +
+        '<p class="sub">Browsers block the site\'s code when index.html is opened as a file. ' +
+        'Use the hosted site, or run <code>firebase serve</code> (or <code>python -m http.server</code>) ' +
+        'in the Web/public folder and open http://localhost.</p></div></div>';
+    }
+  </script>
+
+  <!-- ===== Log in ===== -->
+  <main id="loginView" class="login" hidden>
+    <div class="login-box card">
+      <div class="card-body">
+        <div class="logo-row">
+          <img class="logo pixel" src="img/icons/Icon_Gift.png" alt="">
+          <span class="logo-name">Wardrobe Rewind</span>
+        </div>
+        <div class="login-intro">
+          <h1>Sign in</h1>
+          <p class="sub">Use an account the team has added as an admin.</p>
+        </div>
+        <form id="loginForm" novalidate>
+          <label class="field"><span class="field-label">Email</span>
+            <input id="loginEmail" type="email" autocomplete="username" required>
+          </label>
+          <label class="field"><span class="field-label">Password <button id="forgotButton" class="link-btn" type="button">Forgot password?</button></span>
+            <input id="loginPassword" type="password" autocomplete="current-password" required>
+          </label>
+          <p id="loginStatus" class="status" role="status"></p>
+          <button id="loginButton" class="btn primary block" type="submit">Sign in</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== Admin app ===== -->
+  <div id="appView" class="shell" hidden>
+    <aside class="sidebar">
+      <div class="logo-row">
+        <img class="logo pixel" src="img/icons/Icon_Gift.png" alt="">
+        <div>
+          <div class="logo-name">Wardrobe Rewind</div>
+          <div class="label">Admin</div>
+        </div>
+      </div>
+      <nav class="nav" role="tablist">
+        <div class="label">Manage</div>
+        <button class="tab active" data-tab="stats" role="tab"><svg><use href="#i-overview"/></svg>Overview</button>
+        <button class="tab" data-tab="occasions" role="tab"><svg><use href="#i-events"/></svg>Events</button>
+        <button class="tab" data-tab="players" role="tab"><svg><use href="#i-players"/></svg>Players</button>
+        <button class="tab" data-tab="gifts" role="tab"><svg><use href="#i-gift"/></svg>Gifts</button>
+      </nav>
+      <div class="sidebar-foot">
+        <span id="liveDot" class="conn label off">Offline</span>
+        <div class="account">
+          <span id="adminEmail" class="account-email"></span>
+          <button id="signOutButton" class="icon-btn" title="Sign out" aria-label="Sign out"><svg><use href="#i-logout"/></svg></button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+
+      <!-- Overview -->
+      <section id="tab-stats" class="tab-page">
+        <header class="page-head">
+          <div>
+            <h1>Overview</h1>
+            <p class="sub">Worked out live from every player's save.</p>
+          </div>
+        </header>
+        <div class="card"><div id="statTiles" class="stats"></div></div>
+        <div class="cards">
+          <div class="card">
+            <div class="card-head"><h2>Most-bought snacks</h2><span class="label">Purchases</span></div>
+            <div id="snackChart" class="card-body"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>Events played</h2><span class="label">Days finished</span></div>
+            <div id="eventChart" class="card-body"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>Top stylists</h2><span class="label">Style points</span></div>
+            <div id="topStylists" class="card-body flush"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>Fetch high scores</h2><span class="label">Best round</span></div>
+            <div id="topFetch" class="card-body flush"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Events -->
+      <section id="tab-occasions" class="tab-page" hidden>
+        <header class="page-head">
+          <div>
+            <h1>Events</h1>
+            <p class="sub">The daily events players roll. Changes go live in the game straight away.</p>
+          </div>
+          <button id="newOccasionButton" class="btn primary"><svg><use href="#i-plus"/></svg>New event</button>
+        </header>
+        <div class="toolbar">
+          <div class="search"><svg><use href="#i-search"/></svg><input id="occasionSearch" type="search" placeholder="Filter events..."></div>
+          <select id="occasionFilter">
+            <option value="all">All statuses</option>
+            <option value="active">Active</option>
+            <option value="off">Off</option>
+          </select>
+        </div>
+        <div class="card">
+          <div class="card-body flush">
+            <table class="table clickable">
+              <thead><tr><th>Event</th><th>Place</th><th>Outfit needs</th><th class="num">Coins</th><th class="num">Style pts</th><th>Rarity</th><th>Status</th><th></th></tr></thead>
+              <tbody id="occasionGrid"><tr><td colspan="8" class="empty">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Players -->
+      <section id="tab-players" class="tab-page" hidden>
+        <header class="page-head">
+          <div>
+            <h1>Players</h1>
+            <p class="sub">Every account, updating live while people play.</p>
+          </div>
+        </header>
+        <div class="toolbar">
+          <div class="search"><svg><use href="#i-search"/></svg><input id="playerSearch" type="search" placeholder="Filter players..."></div>
+          <select id="playerSort">
+            <option value="recent">Recently active</option>
+            <option value="level">Highest level</option>
+            <option value="coins">Most coins</option>
+            <option value="hungry">Hungriest buddy</option>
+          </select>
+        </div>
+        <div class="card">
+          <div class="card-body flush">
+            <table class="table clickable">
+              <thead><tr><th>Player</th><th class="num">Level</th><th class="num">Coins</th><th class="num">Style pts</th><th>Hunger</th><th>Happiness</th><th>Week</th><th>Last active</th><th></th></tr></thead>
+              <tbody id="playerRows"><tr><td colspan="9" class="empty">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gifts -->
+      <section id="tab-gifts" class="tab-page" hidden>
+        <header class="page-head">
+          <div>
+            <h1>Gifts</h1>
+            <p class="sub">Send coins or snacks. They arrive the next time the player's game is open.</p>
+          </div>
+        </header>
+        <div class="split">
+          <form id="giftForm" class="card" novalidate>
+            <div class="card-head"><h2>New gift</h2></div>
+            <div class="card-body">
+              <label class="field"><span class="field-label">Recipient</span>
+                <select id="giftPlayer" required></select>
+              </label>
+              <div class="row">
+                <label class="field"><span class="field-label">Type</span>
+                  <select id="giftType">
+                    <option value="coins">Coins</option>
+                    <option value="food">Snack</option>
+                  </select>
+                </label>
+                <label id="giftFoodLabel" class="field" hidden><span class="field-label">Snack</span>
+                  <select id="giftFood"></select>
+                </label>
+                <label class="field"><span class="field-label">Amount</span>
+                  <input id="giftAmount" type="number" min="1" max="500" value="20" required>
+                </label>
+              </div>
+              <label class="field"><span class="field-label">Message <span class="hint">Optional</span></span>
+                <input id="giftMessage" type="text" maxlength="60" placeholder="Thanks for playing!">
+              </label>
+              <div class="summary">
+                <span class="thumb icon"><img id="giftPreviewIcon" class="pixel" src="img/icons/Icon_Coin.png" alt=""></span>
+                <div><div class="label">They will get</div><div id="giftPreviewText" class="cell-title">20 coins</div></div>
+              </div>
+              <p id="giftStatus" class="status" role="status"></p>
+              <button id="giftButton" class="btn primary" type="submit"><svg><use href="#i-gift"/></svg>Send gift</button>
+            </div>
+          </form>
+          <div class="card">
+            <div class="card-head"><h2>History</h2><span class="label">Gifts and edits. Applied = received in game</span></div>
+            <div class="card-body flush">
+              <table class="table">
+                <thead><tr><th>Gift</th><th>To</th><th>Sent</th><th>Status</th></tr></thead>
+                <tbody id="giftLog"><tr><td colspan="4" class="empty">No gifts sent yet.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===== Event editor ===== -->
+  <dialog id="occasionDialog" class="dialog">
+    <form id="occasionForm" method="dialog" novalidate>
+      <header class="panel-head">
+        <h2 id="occasionDialogTitle">Edit event</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
+      </header>
+      <div class="panel-body">
+        <section class="section">
+          <h3>Details</h3>
+          <div class="row">
+            <label class="field grow"><span class="field-label">Title</span><input name="title" required maxlength="40"></label>
+            <label class="field"><span class="field-label">ID <span class="hint">Set once</span></span><input name="cardId" required pattern="[a-z0-9_]+" maxlength="40"></label>
+          </div>
+          <label class="field"><span class="field-label">Story <span class="hint">Shown on the event card</span></span>
+            <textarea name="story" rows="2" maxlength="160"></textarea>
+          </label>
+          <div class="row">
+            <label class="field"><span class="field-label">Rarity</span>
+              <select name="rarity"><option>common</option><option>uncommon</option><option>rare</option></select>
+            </label>
+            <label class="field"><span class="field-label">Weight <span class="hint">Higher rolls more often</span></span><input name="weight" type="number" min="0" max="100"></label>
+            <label class="field check"><input name="active" type="checkbox"> Active</label>
+          </div>
+          <label class="field"><span class="field-label">Outfit needs <span class="hint">Tags, comma separated</span></span>
+            <input name="requirements" list="tagList" placeholder="Casual, Outer">
+          </label>
+          <datalist id="tagList"></datalist>
+        </section>
+
+        <section class="section">
+          <h3>Place</h3>
+          <div class="place-row">
+            <div class="scene-preview" id="scenePreview">
+              <img class="pixel" src="img/scenes/Sky_Midday.png" alt="">
+              <img class="pixel layer" data-layer="Far" alt="">
+              <img class="pixel layer" data-layer="Ground" alt="">
+              <img class="pixel buddy" src="img/buddies/Buddy_Mochi_Walk1.png" alt="">
+              <img class="pixel layer" data-layer="Front" alt="">
+            </div>
+            <label class="field"><span class="field-label">Day story scene</span><select name="scene"></select></label>
+          </div>
+        </section>
+
+        <section class="section">
+          <h3>Rewards and stats</h3>
+          <div class="row">
+            <label class="field"><span class="field-label">Coins</span><input name="coins" type="number" min="0" max="500"></label>
+            <label class="field"><span class="field-label">Style pts</span><input name="stylePoints" type="number" min="0" max="500"></label>
+            <label class="field"><span class="field-label">Happiness</span><input name="happiness" type="number" min="-50" max="50"></label>
+            <label class="field"><span class="field-label">Comfort</span><input name="comfort" type="number" min="-50" max="50"></label>
+            <label class="field"><span class="field-label">Confidence</span><input name="confidence" type="number" min="-50" max="50"></label>
+            <label class="field"><span class="field-label">Freshness</span><input name="freshness" type="number" min="-50" max="50"></label>
+          </div>
+        </section>
+
+        <section class="section">
+          <h3>Day story</h3>
+          <label class="field"><span class="field-label">Morning <span class="hint">{buddy} = buddy's name</span></span><input name="morning" maxlength="120"></label>
+          <label class="field"><span class="field-label">Evening</span><input name="evening" maxlength="120"></label>
+          <div id="twistList"></div>
+          <div><button type="button" id="addTwistButton" class="btn"><svg><use href="#i-plus"/></svg>Add midday twist</button></div>
+          <p id="occasionStatus" class="status" role="status"></p>
+        </section>
+      </div>
+      <footer class="panel-foot">
+        <button type="button" id="deleteOccasionButton" class="btn danger">Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" id="saveOccasionButton" class="btn primary">Save changes</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <template id="twistTemplate">
+    <div class="twist">
+      <div class="twist-head">
+        <h3>Midday twist</h3>
+        <button type="button" class="icon-btn" data-remove aria-label="Remove twist"><svg><use href="#i-x"/></svg></button>
+      </div>
+      <div class="row">
+        <label class="field grow"><span class="field-label">What happens</span><input data-f="text" maxlength="60" placeholder="Scorching sun!"></label>
+        <label class="field"><span class="field-label">Saved by tag</span><input data-f="tag" list="tagList" maxlength="20"></label>
+      </div>
+      <div class="row">
+        <label class="field grow"><span class="field-label">If wearing it <span class="hint">{item} = the clothing</span></span><input data-f="good" maxlength="100"></label>
+        <label class="field grow"><span class="field-label">If not</span><input data-f="bad" maxlength="100"></label>
+      </div>
+      <div class="row">
+        <label class="field"><span class="field-label">Stat</span>
+          <select data-f="stat"><option>comfort</option><option>happiness</option><option>confidence</option><option>freshness</option></select>
+        </label>
+        <label class="field"><span class="field-label">Amount</span><input data-f="amount" type="number" min="0" max="50"></label>
+        <label class="field"><span class="field-label">Effect</span>
+          <select data-f="fx"><option value="">None</option><option>rain</option><option>wind</option><option>heat</option><option>sparkles</option><option>gloom</option></select>
+        </label>
+      </div>
+    </div>
+  </template>
+
+  <!-- ===== Edit player ===== -->
+  <dialog id="editDialog" class="dialog">
+    <form id="editForm" method="dialog" novalidate>
+      <header class="panel-head">
+        <h2 id="editTitle">Edit player</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
+      </header>
+      <div class="panel-body">
+        <p class="sub" style="padding-top:16px">Only the values you change are sent. The player's game applies them and shows a note.</p>
+        <section class="section">
+          <h3>Wallet</h3>
+          <div class="row">
+            <label class="field"><span class="field-label">Coins</span><input name="coins" type="number" min="0" max="99999"></label>
+            <label class="field"><span class="field-label">Style points <span class="hint" id="editLevelHint"></span></span><input name="stylePoints" type="number" min="0" max="99999"></label>
+          </div>
+        </section>
+        <section class="section">
+          <h3>Needs <span class="hint">0 to 100</span></h3>
+          <div class="row">
+            <label class="field"><span class="field-label">Hunger</span><input name="hunger" type="number" min="0" max="100"></label>
+            <label class="field"><span class="field-label">Happiness</span><input name="happiness" type="number" min="0" max="100"></label>
+            <label class="field"><span class="field-label">Comfort</span><input name="comfort" type="number" min="0" max="100"></label>
+            <label class="field"><span class="field-label">Confidence</span><input name="confidence" type="number" min="0" max="100"></label>
+            <label class="field"><span class="field-label">Freshness</span><input name="freshness" type="number" min="0" max="100"></label>
+          </div>
+        </section>
+        <section class="section">
+          <h3>Snacks</h3>
+          <div class="row" id="editFood"></div>
+        </section>
+        <section class="section">
+          <h3>Style Week</h3>
+          <div class="row">
+            <label class="field"><span class="field-label">Day</span>
+              <select name="day"><option value="1">Day 1</option><option value="2">Day 2</option><option value="3">Day 3</option><option value="4">Day 4</option><option value="5">Day 5</option></select>
+            </label>
+            <label class="field check"><input name="resetWeek" type="checkbox"> Start a new week</label>
+          </div>
+        </section>
+        <section class="section">
+          <h3>Note to player</h3>
+          <label class="field"><span class="field-label">Message <span class="hint">Optional</span></span><input name="message" maxlength="60" placeholder="Fixed your coins!"></label>
+          <p id="editStatus" class="status" role="status"></p>
+        </section>
+      </div>
+      <footer class="panel-foot">
+        <span class="spacer"></span>
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" id="editSave" class="btn primary">Send changes</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- ===== Give clothing ===== -->
+  <dialog id="clothingDialog" class="dialog narrow">
+    <form id="clothingForm" method="dialog" novalidate>
+      <header class="panel-head">
+        <h2 id="clothingTitle">Give clothing</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
+      </header>
+      <div class="panel-body">
+        <section class="section">
+          <div class="row">
+            <label class="field"><span class="field-label">Type</span><select name="template"></select></label>
+            <label class="field"><span class="field-label">Colour</span><input name="colorHex" type="color" value="#e5484d"></label>
+          </div>
+          <label class="field"><span class="field-label">Name <span class="hint">Optional</span></span><input name="name" maxlength="30" placeholder="Red hoodie"></label>
+          <label class="field"><span class="field-label">Tags <span class="hint">Comma separated</span></span><input name="tags" list="tagList" maxlength="60"></label>
+          <label class="field"><span class="field-label">Message <span class="hint">Optional</span></span><input name="message" maxlength="60" placeholder="A little something!"></label>
+          <p id="clothingStatus" class="status" role="status"></p>
+        </section>
+      </div>
+      <footer class="panel-foot">
+        <span class="spacer"></span>
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" id="clothingSave" class="btn primary">Give clothing</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- ===== Player detail ===== -->
+  <aside id="playerDrawer" class="drawer" hidden aria-label="Player details">
+    <header class="panel-head">
+      <h2 id="drawerTitle">Player</h2>
+      <button type="button" class="icon-btn" id="closeDrawer" aria-label="Close"><svg><use href="#i-x"/></svg></button>
+    </header>
+    <div id="drawerBody" class="panel-body"></div>
+  </aside>
+  <div id="drawerShade" class="shade" hidden></div>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
