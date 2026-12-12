@@ -138,6 +138,17 @@ public class WeekProgress : MonoBehaviour
     private void OnCloudChanged()
     {
         var save = CloudSave.Instance;
+        if (save == null || !save.IsLoaded)
+        {
+            currentDay = 1;
+            pendingStars = 3;
+            if (outfitCompletePopup != null) outfitCompletePopup.SetActive(false);
+            if (endScreen != null) endScreen.SetActive(false);
+            if (hud != null) hud.SetActive(false);
+            UpdateHud();
+            return;
+        }
+
         if (save.Week != null && hud.activeSelf && !outfitCompletePopup.activeSelf)
         {
             currentDay = Mathf.Clamp(save.Week.day, 1, 5);

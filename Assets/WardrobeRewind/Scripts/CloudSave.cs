@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Firebase.Auth;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
@@ -18,6 +19,14 @@ public class CloudSave : MonoBehaviour
     public BuddyStateData Buddy { get; private set; }
     public StyleWeekData Week { get; private set; }
     public bool IsLoaded { get; private set; }
+
+    // A UID plus generation number prevents an older account's asynchronous
+    // reads from replacing the current player's in-memory state.
+    private string activeUserId;
+    private string loadingUserId;
+    private int loadGeneration;
+    private bool isLoadingPlayer;
+    private FirebaseManager subscribedAuthManager;
 
     // The buddy the blind box gave this player (Mochi / Boba / Matcha).
     // Saved on the account, so each player on the same phone has their own.
@@ -71,11 +80,83 @@ public class CloudSave : MonoBehaviour
     private void OnEnable()
     {
         if (occasionFeed != null) occasionFeed.OccasionsChanged += OnOccasionsChanged;
+        SubscribeToAuthChanges();
     }
 
     private void OnDisable()
     {
         if (occasionFeed != null) occasionFeed.OccasionsChanged -= OnOccasionsChanged;
+        UnsubscribeFromAuthChanges();
+        if (occasionFeed != null) occasionFeed.StopListening();
+    }
+
+    private void Start()
+    {
+        // OnEnable may run before FirebaseManager.Awake on another object.
+        SubscribeToAuthChanges();
+        if (subscribedAuthManager != null && subscribedAuthManager.HasCompletedAuthInitialization)
+            HandleAuthInitializationCompleted(subscribedAuthManager.InitialUser);
+    }
+
+    private void SubscribeToAuthChanges()
+    {
+        if (subscribedAuthManager != null) return;
+        subscribedAuthManager = FirebaseManager.Instance;
+        if (subscribedAuthManager == null) return;
+        subscribedAuthManager.AuthStateChanged += HandleAuthStateChanged;
+        subscribedAuthManager.AuthInitializationCompleted += HandleAuthInitializationCompleted;
+    }
+
+    private void UnsubscribeFromAuthChanges()
+    {
+        if (subscribedAuthManager == null) return;
+        subscribedAuthManager.AuthStateChanged -= HandleAuthStateChanged;
+        subscribedAuthManager.AuthInitializationCompleted -= HandleAuthInitializationCompleted;
+        subscribedAuthManager = null;
+    }
+
+    private void HandleAuthStateChanged(FirebaseUser user)
+    {
+        string nextUserId = user != null ? user.UserId : null;
+        if (string.Equals(activeUserId, nextUserId, StringComparison.Ordinal)) return;
+
+        activeUserId = nextUserId;
+        InvalidatePendingLoad();
+        ClearPlayerState();
+    }
+
+    private void HandleAuthInitializationCompleted(FirebaseUser user)
+    {
+        HandleAuthStateChanged(user);
+        if (user != null && subscribedAuthManager != null && subscribedAuthManager.IsDatabaseReady)
+            SetUpPlayer();
+    }
+
+    private void InvalidatePendingLoad()
+    {
+        loadGeneration++;
+        isLoadingPlayer = false;
+        loadingUserId = null;
+    }
+
+    /// <summary>Clears all account-owned memory and visible avatar state.</summary>
+    private void ClearPlayerState()
+    {
+        if (occasionFeed != null) occasionFeed.StopListening();
+        occasionPool.Clear();
+        TakeOffClothes();
+        GarmentColour.ShowStarters();
+
+        Profile = null;
+        Buddy = null;
+        Week = null;
+        Inventory = new InventoryData();
+        foreach (string food in StarterFood) AddFood(food, 1);
+        wardrobe.Clear();
+        IsLoaded = false;
+
+        Changed?.Invoke();
+        PlayerLoaded?.Invoke();
     }
 
     // Called whenever /occasions changes (also when edited on the web)
@@ -160,35 +241,46 @@ public class CloudSave : MonoBehaviour
 
     public async Task SetUpPlayerAsync()
     {
-        IsLoaded = false;
-        if (!CanSave())
+        FirebaseManager manager = FirebaseManager.Instance;
+        if (!CanSave() || manager == null || string.IsNullOrWhiteSpace(manager.UserId)) return;
+
+        string userId = manager.UserId;
+        if (!string.Equals(activeUserId, userId, StringComparison.Ordinal))
         {
-            return;
+            activeUserId = userId;
+            InvalidatePendingLoad();
+            ClearPlayerState();
         }
 
-        // A different player may have been playing a moment ago:
-        // take their clothes off the buddy and show the starter pieces again
-        TakeOffClothes();
-        GarmentColour.ShowStarters();
+        if (IsLoaded || (isLoadingPlayer && loadingUserId == userId)) return;
 
+        int generation = ++loadGeneration;
+        isLoadingPlayer = true;
+        loadingUserId = userId;
+        ClearPlayerState();
         try
         {
-            Profile = await data.LoadProfileAsync();
-            if (Profile == null)
+            PlayerProfileData profile = await data.LoadProfileAsync();
+            if (!IsCurrentLoad(userId, generation)) return;
+            if (profile == null)
             {
-                // No buddy yet: the player opens their own blind box
-                Profile = new PlayerProfileData { playerName = "Guest", buddyName = "" };
-                await data.SaveProfileAsync(Profile);
+                profile = new PlayerProfileData { playerName = "Guest", buddyName = "" };
+                await data.SaveProfileAsync(profile);
+                if (!IsCurrentLoad(userId, generation)) return;
                 Debug.Log("CloudSave: new profile created");
             }
+            Profile = profile;
 
-            Buddy = await data.LoadBuddyAsync();
-            if (Buddy == null)
+            BuddyStateData buddy = await data.LoadBuddyAsync();
+            if (!IsCurrentLoad(userId, generation)) return;
+            if (buddy == null)
             {
-                Buddy = new BuddyStateData();   // level 1, 0 coins, 0 SP, stats at 100
-                await data.SaveBuddyAsync(Buddy);
+                buddy = new BuddyStateData();
+                await data.SaveBuddyAsync(buddy);
+                if (!IsCurrentLoad(userId, generation)) return;
                 Debug.Log("CloudSave: new buddy created");
             }
+            Buddy = buddy;
 
             // Hunger kept dropping while the app was closed
             if (Buddy.updatedAtUtcMs > 0)
@@ -197,25 +289,41 @@ public class CloudSave : MonoBehaviour
                 Buddy.hunger = Mathf.Clamp(Buddy.hunger - (float)hoursAway * HungerPerHour, 0f, 100f);
             }
 
-            Inventory = await data.LoadInventoryAsync();
-            if (Inventory == null)
+            InventoryData inventory = await data.LoadInventoryAsync();
+            if (!IsCurrentLoad(userId, generation)) return;
+            if (inventory == null)
             {
-                Inventory = new InventoryData();
-                foreach (string food in StarterFood) AddFood(food, 1);
-                await data.SaveInventoryAsync(Inventory);
+                inventory = new InventoryData();
+                foreach (string food in StarterFood)
+                {
+                    FoodStack stack = inventory.food.Find(item => item.id == food);
+                    if (stack == null)
+                    {
+                        stack = new FoodStack { id = food };
+                        inventory.food.Add(stack);
+                    }
+                    stack.count++;
+                }
+                await data.SaveInventoryAsync(inventory);
+                if (!IsCurrentLoad(userId, generation)) return;
                 Debug.Log("CloudSave: starter snacks added");
             }
+            Inventory = inventory;
 
-            Week = await data.LoadWeekAsync(CurrentWeekId);
-            if (Week == null)
+            StyleWeekData week = await data.LoadWeekAsync(CurrentWeekId);
+            if (!IsCurrentLoad(userId, generation)) return;
+            if (week == null)
             {
-                Week = NewWeek();
-                await data.SaveWeekAsync(Week);
+                week = NewWeek();
+                await data.SaveWeekAsync(week);
+                if (!IsCurrentLoad(userId, generation)) return;
             }
+            Week = week;
 
-            await LoadWardrobe();
+            if (!await LoadWardrobe(userId, generation)) return;
 
             // Start listening to /occasions; the first update draws today's event
+            if (!IsCurrentLoad(userId, generation)) return;
             if (occasionFeed != null) occasionFeed.StartListening();
 
             IsLoaded = true;
@@ -226,9 +334,27 @@ public class CloudSave : MonoBehaviour
         }
         catch (Exception e)
         {
-            // The game still runs without the cloud; it just won't save
-            Debug.LogWarning("CloudSave: could not load player - " + e.Message);
+            if (IsCurrentLoad(userId, generation))
+            {
+                ClearPlayerState();
+                Debug.LogWarning("CloudSave: could not load player - " + e.Message);
+            }
         }
+        finally
+        {
+            if (generation == loadGeneration)
+            {
+                isLoadingPlayer = false;
+                loadingUserId = null;
+            }
+        }
+    }
+
+    private bool IsCurrentLoad(string userId, int generation)
+    {
+        FirebaseManager manager = FirebaseManager.Instance;
+        return generation == loadGeneration && manager != null && manager.IsSignedIn &&
+               string.Equals(manager.UserId, userId, StringComparison.Ordinal);
     }
 
     // Ready: adds the day's rewards and marks the occasion as done
@@ -693,10 +819,12 @@ public class CloudSave : MonoBehaviour
     }
 
     // Loads the player's 9 garments, adding any that are missing
-    private async Task LoadWardrobe()
+    private async Task<bool> LoadWardrobe(string userId, int generation)
     {
         wardrobe.Clear();
-        foreach (WardrobeItemData item in await data.LoadWardrobeAsync())
+        List<WardrobeItemData> items = await data.LoadWardrobeAsync();
+        if (!IsCurrentLoad(userId, generation)) return false;
+        foreach (WardrobeItemData item in items)
         {
             wardrobe[item.itemId] = item;
         }
@@ -713,6 +841,7 @@ public class CloudSave : MonoBehaviour
                 moved.loaded = true;
                 moved.createdAtUtcMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
                 await data.CreateWardrobeItemAsync(moved);
+                if (!IsCurrentLoad(userId, generation)) return false;
                 wardrobe[moved.itemId] = moved;
                 wardrobe.Remove(id);
             }
@@ -726,8 +855,10 @@ public class CloudSave : MonoBehaviour
                 createdAtUtcMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()
             };
             await data.UpdateWardrobeItemAsync(item);
+            if (!IsCurrentLoad(userId, generation)) return false;
             wardrobe[id] = item;
         }
+        return IsCurrentLoad(userId, generation);
     }
 
     // Next: remembers which day the player is on
@@ -832,12 +963,10 @@ public class CloudSave : MonoBehaviour
     // player sees it (box closed, no clothes on, starter pieces on the cards)
     public void LogOut()
     {
-        TakeOffClothes();
-        GarmentColour.ShowStarters();
-        Profile = null;
-        IsLoaded = false;
+        activeUserId = null;
+        InvalidatePendingLoad();
+        ClearPlayerState();
         if (FirebaseManager.Instance != null && FirebaseManager.Instance.IsSignedIn) FirebaseManager.Instance.SignOut();
-        PlayerLoaded?.Invoke();   // BlindBox closes the box again
         Debug.Log("CloudSave: logged out");
     }
 

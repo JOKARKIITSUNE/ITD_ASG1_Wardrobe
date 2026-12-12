@@ -30,7 +30,11 @@ public class BuddyStatsView : MonoBehaviour
     private void ReadStats()
     {
         var save = CloudSave.Instance;
-        if (save == null || save.Buddy == null) return;
+        if (save == null || save.Buddy == null)
+        {
+            for (int i = 0; i < target.Length; i++) target[i] = 1f;
+            return;
+        }
         target[0] = save.Buddy.comfort / 100f;
         target[1] = save.Buddy.confidence / 100f;
         target[2] = save.Buddy.happiness / 100f;

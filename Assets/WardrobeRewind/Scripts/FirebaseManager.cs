@@ -16,6 +16,8 @@ public class FirebaseManager : MonoBehaviour
     public FirebaseUser CurrentUser => Auth?.CurrentUser;
     public string UserId => CurrentUser?.UserId;
     public bool FirebaseInitialized { get; private set; }
+    public bool HasCompletedAuthInitialization { get; private set; }
+    public FirebaseUser InitialUser { get; private set; }
     public bool IsDatabaseReady => FirebaseInitialized && Database != null;
     public bool IsSignedIn => CurrentUser != null;
     // Gen-AI (Claude): true for Play as Guest (anonymous) accounts
@@ -31,6 +33,7 @@ public class FirebaseManager : MonoBehaviour
 
     public event Action<string> StatusChanged;
     public event Action<FirebaseUser> AuthStateChanged;
+    public event Action<FirebaseUser> AuthInitializationCompleted;
     public event Action<string> ErrorChanged;
 
     private bool persistenceConfigured;
@@ -77,6 +80,7 @@ public class FirebaseManager : MonoBehaviour
                     FirebaseInitialized = true;
                     SetStatus("Firebase Auth is ready. Add the Realtime Database URL in the Inspector to enable cloud data.");
                     AuthStateChanged?.Invoke(CurrentUser);
+                    CompleteAuthInitialization();
                     return;
                 }
 
@@ -91,12 +95,20 @@ public class FirebaseManager : MonoBehaviour
                 LastError = null;
                 SetStatus("Firebase is ready. Choose guest sign-in or email sign-in.");
                 AuthStateChanged?.Invoke(CurrentUser);
+                CompleteAuthInitialization();
             }
             catch (Exception exception)
             {
                 SetError("Firebase setup failed: " + exception.Message, exception);
             }
         });
+    }
+
+    private void CompleteAuthInitialization()
+    {
+        InitialUser = CurrentUser;
+        HasCompletedAuthInitialization = true;
+        AuthInitializationCompleted?.Invoke(InitialUser);
     }
 
     public async Task ContinueAsGuestAsync()

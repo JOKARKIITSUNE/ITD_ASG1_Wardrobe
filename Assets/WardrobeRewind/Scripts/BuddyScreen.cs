@@ -129,12 +129,17 @@ public class BuddyScreen : MonoBehaviour
             portrait.sprite = look.portrait;
             blurbText.text = look.blurb;
         }
+        else
+        {
+            portrait.sprite = null;
+            blurbText.text = "";
+        }
         nameText.text = name;
         Color fur = fallbackFur;
         if (save != null && save.Profile != null && ColorUtility.TryParseHtmlString(save.Profile.furColorHex, out Color saved)) fur = saved;
         portraitBack.color = Color.Lerp(fur, Color.white, 0.55f);
 
-        if (buddy == null) return;
+        if (buddy == null) buddy = new BuddyStateData();
 
         // Level and the Style Points to the next one
         int level = CloudSave.LevelFor(buddy.stylePoints);
