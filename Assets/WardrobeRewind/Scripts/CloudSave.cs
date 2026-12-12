@@ -244,6 +244,7 @@ public class CloudSave : MonoBehaviour
 
         Buddy.coins += coins;
         Buddy.stylePoints += stylePoints;
+        Buddy.level = LevelFor(Buddy.stylePoints);
         Buddy.comfort = Mathf.Min(100f, Buddy.comfort + comfort);
         Week.stylePoints += stylePoints;
         if (!Week.occasionsDone.Contains(occasion))
@@ -470,12 +471,33 @@ public class CloudSave : MonoBehaviour
         return (amount >= 0 ? "+" : "") + amount + " " + label;
     }
 
-    // Day story: remembers what happened today (saved with the week on Ready)
+    // Day story: remembers what happened today (saved with the week on Ready).
+    // Blank entries keep it lined up with the days if a story was skipped.
     public void SaveDayHighlight(string line)
     {
         if (Week == null) return;
         if (Week.dayHighlights == null) Week.dayHighlights = new List<string>();
+        while (Week.dayHighlights.Count < Week.dayStars.Count - 1) Week.dayHighlights.Add("");
         Week.dayHighlights.Add(line);
+    }
+
+    // Style Points needed for each level (Lv 1 starts at 0)
+    public static readonly int[] LevelSteps = { 0, 100, 250, 450, 700 };
+
+    public static int LevelFor(int stylePoints)
+    {
+        int level = 1;
+        for (int i = 1; i < LevelSteps.Length; i++)
+        {
+            if (stylePoints >= LevelSteps[i]) level = i + 1;
+        }
+        return level;
+    }
+
+    // An event from the pool by its id (null if the pool hasn't loaded)
+    public OccasionData FindOccasion(string id)
+    {
+        return occasionPool.Find(o => o.cardId == id);
     }
 
     // Pet button: a little happiness boost, plus +1 coin a few times a day
@@ -602,6 +624,8 @@ public class CloudSave : MonoBehaviour
     {
         if (Week == null) return;
         Week.dayStars.Add(stars);
+        if (Week.dayEvents == null) Week.dayEvents = new List<string>();
+        Week.dayEvents.Add(Week.occasionId ?? "");
     }
 
     // Ready: every garment the buddy is wearing gets timesWorn +1

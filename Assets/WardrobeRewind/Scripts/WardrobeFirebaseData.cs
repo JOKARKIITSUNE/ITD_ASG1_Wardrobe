@@ -88,6 +88,7 @@ public class StyleWeekData
     public List<int> dayStars = new List<int>();   // 1-3 stars per finished day
     public List<string> dayOutfits = new List<string>();   // item ids worn each day, comma separated
     public List<string> dayHighlights = new List<string>();   // what happened in each day's story
+    public List<string> dayEvents = new List<string>();   // the event id each finished day had (for the Week tab)
     public int stylePoints;
     public bool completed;
     public long updatedAtUtcMs;
