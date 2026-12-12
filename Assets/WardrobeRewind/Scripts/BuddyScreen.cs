@@ -1,17 +1,4 @@
-// The Buddy tab: the buddy's profile. Portrait, name and species, level with a
-// Style Point bar to the next level, the five needs as bars with numbers and a
-// tip for whichever need is lowest, plus Pet / Feed / Account buttons
-// (wired in the Inspector). Updates live while open (CloudSave.Changed).
-//
-// Adapted from these references:
-// - Unity UI manual: Image, Sliced type (rounded bars that keep their corners)
-//   https://docs.unity3d.com/Packages/com.unity.ugui@1.0/manual/script-Image.html
-// - Unity Scripting API: RectTransform.sizeDelta (bar width = track width x value)
-//   https://docs.unity3d.com/ScriptReference/RectTransform-sizeDelta.html
-// - Microsoft C# docs: events (subscribe in OnEnable, unsubscribe in OnDisable)
-//   https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/events/
-// - Unity Scripting API: ColorUtility.TryParseHtmlString (fur colour from the save)
-//   https://docs.unity3d.com/ScriptReference/ColorUtility.TryParseHtmlString.html
+// Gen-AI generated code (Claude, Anthropic). References: REFERENCES.md
 using System;
 using TMPro;
 using UnityEngine;

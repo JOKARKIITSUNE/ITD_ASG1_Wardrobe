@@ -1,7 +1,4 @@
-// Gen-AI-assisted code (Claude, Anthropic): put this next to a TextMeshPro label and
-// write {buddy} in the Template where the buddy's name should go, e.g.
-// "{buddy}'s Snacks". It shows the buddy the blind box gave this player
-// (Mochi / Boba / Matcha) and updates when the player's data changes.
+// Gen-AI assisted code (Claude, Anthropic). References: REFERENCES.md
 using TMPro;
 using UnityEngine;
 

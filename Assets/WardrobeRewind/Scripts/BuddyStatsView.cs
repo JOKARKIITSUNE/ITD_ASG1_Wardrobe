@@ -1,6 +1,4 @@
-// Gen-AI-assisted code (Claude, Anthropic): the "Needs" panel on the HUD. Shows the
-// buddy's comfort, confidence, happiness, freshness and hunger (from CloudSave) as
-// bars that glide to their new value whenever the stats change.
+// Gen-AI assisted code (Claude, Anthropic). References: REFERENCES.md
 using UnityEngine;
 using UnityEngine.UI;
 

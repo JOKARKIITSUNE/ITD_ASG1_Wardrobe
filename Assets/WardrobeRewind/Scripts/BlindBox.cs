@@ -1,10 +1,7 @@
 // Blind box: when the box opens, picks 1 of the 3 buddies at random
 // (1/3 chance each), shows only that buddy and remembers the pick so
 // through an Animation Event.
-// Gen-AI code (Claude, Anthropic): the pick is saved on the player's account
-// (CloudSave) instead of the phone, so every account gets its own buddy.
-// When a player logs in, the box shows their buddy, or closes again
-// if this account hasn't opened it yet.
+// Gen-AI assisted code (Claude, Anthropic): saving the pick to the account. References: REFERENCES.md
 using UnityEngine;
 using TMPro;
 

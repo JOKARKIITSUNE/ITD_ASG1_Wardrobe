@@ -1,18 +1,4 @@
-// Gen-AI-assisted code (Claude, Anthropic), adapted from these references:
-// - MaterialPropertyBlock.SetColor / Renderer.SetPropertyBlock (Unity Scripting API):
-//   one colour per object without changing the shared material
-//   https://docs.unity3d.com/ScriptReference/MaterialPropertyBlock.SetColor.html
-// - Texture2D.ReadPixels (Unity Scripting API): copying a texture we can't read
-//   through a RenderTexture https://docs.unity3d.com/ScriptReference/Texture2D.ReadPixels.html
-// - Palette swapping with GetPixels/SetPixels (Unity Discussions)
-//   https://forum.unity.com/threads/palette-swapping-not-working.1325496/
-// - URP Lit "Smoothness" (Unity Manual) for the leather shine
-//   https://docs.unity3d.com/Manual/urp/lit-shader.html
-//
-// Sits on each Garment_<id> on the hanger cards and each <Buddy>_Worn_<id>.
-// A garment on a card is one of the player's pieces of that type at a time:
-// the starter piece or a piece they snapped. Next() (the colour button on the
-// card) moves to the next piece; the card and the worn mesh repaint to match.
+// Gen-AI assisted code (Claude, Anthropic). References: REFERENCES.md
 using System;
 using System.Collections.Generic;
 using TMPro;

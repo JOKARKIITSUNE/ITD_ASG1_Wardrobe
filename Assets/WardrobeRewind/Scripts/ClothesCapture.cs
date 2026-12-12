@@ -1,17 +1,4 @@
-// Gen-AI-assisted code (Claude, Anthropic), adapted from these references:
-// - ScreenCapture.CaptureScreenshotAsTexture (Unity Scripting API): wait for
-//   WaitForEndOfFrame before reading the screen
-//   https://docs.unity3d.com/ScriptReference/ScreenCapture.CaptureScreenshotAsTexture.html
-// - Texture2D.ReadPixels (Unity Scripting API): read a Rect of the screen
-//   https://docs.unity3d.com/ScriptReference/Texture2D.ReadPixels.html
-// - NativeGallery README "TakeScreenshotAndSave" example (yasirkula, MIT):
-//   coroutine -> WaitForEndOfFrame -> ReadPixels https://github.com/yasirkula/UnityNativeGallery
-// - Nearest colour by Euclidean RGB distance (CodeProject)
-//   https://www.codeproject.com/Tips/1046574/OctTree-Based-Nearest-Color-Search
-//
-// Figma 09 "Capture Your Clothes" + 10 "Edit & Save Item". Reads the colour
-// inside the capture box, snaps it to the 8-bit palette, and lets the player
-// pick the garment, fabric, tags and name before saving it to the wardrobe.
+// Gen-AI assisted code (Claude, Anthropic). References: REFERENCES.md
 using System;
 using System.Collections;
 using System.Collections.Generic;

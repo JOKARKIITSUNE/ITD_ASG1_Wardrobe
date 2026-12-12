@@ -1,21 +1,4 @@
-// The little 8-bit place at the top of the day story card (drawn in Figma,
-// page "Day Story Scenes"). Layers from back to front:
-// sky -> sun / moon -> clouds -> far -> ground -> buddy -> front -> effect -> reaction.
-// Morning: the sky is peach, the sun rises and the buddy walks in.
-// Midday: the twist's effect plays (rain, wind, heat), then the buddy is happy
-// (sparkles) or sad (rain cloud). Evening: purple sky, the moon comes up and the
-// buddy walks off. The far / ground / front layers slide at different speeds (parallax).
-//
-// Adapted from these references:
-// - Unity Scripting API: UI.RawImage.uvRect (offset the texture to scroll it)
-//   https://docs.unity3d.com/cn/2017.1/ScriptReference/UI.RawImage-uvRect.html
-// - Unity UI manual: Raw Image (texture shown with uvRect, wrap mode Repeat for tiling)
-//   https://docs.unity3d.com/Packages/com.unity.ugui@2.6/manual/script-RawImage.html
-// - rimurudev/backgroundscrolling (scroll a RawImage background, texture Wrap Mode = Repeat)
-//   https://awesome.ecosyste.ms/projects/github.com%2Frimurudev%2Fbackgroundscrolling
-// - 2-REC/unity-parallax-scrolling (layers further back move less)
-//   https://github.com/2-REC/unity-parallax-scrolling
-// - Unity Manual: Coroutines; Scripting API: Vector2.Lerp, Color.Lerp, Mathf.SmoothStep
+// Gen-AI generated code (Claude, Anthropic). References: REFERENCES.md
 using System;
 using System.Collections;
 using UnityEngine;

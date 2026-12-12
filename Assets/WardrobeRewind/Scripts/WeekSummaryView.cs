@@ -1,8 +1,4 @@
-// Gen-AI-assisted code (Claude, Anthropic): fills in the Week Complete screen with the
-// week the player actually had. WeekProgress calls Show() after Friday.
-// - Ribbon: Gold / Silver / Bronze from the average stars
-// - Lookbook: each day's top and bottom, in the colours of the pieces worn
-// - Stats: how many of their own pieces were re-worn this week
+// Gen-AI assisted code (Claude, Anthropic). References: REFERENCES.md
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;

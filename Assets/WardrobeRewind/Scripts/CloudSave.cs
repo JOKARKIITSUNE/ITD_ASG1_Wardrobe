@@ -1,9 +1,4 @@
-// Gen-AI code (Claude, Anthropic): saves the player's progress to Firebase
-// through WardrobeFirebaseData. Sits on FirebaseServices. AuthScreen's
-// On Success calls SetUpPlayer, which loads (or creates) the player's
-// profile, buddy (coins/SP/stats) and current week under users/{uid}.
-// WeekProgress calls AddRewards (Ready), SetDay (Next) and CompleteWeek.
-// BuddyShop calls BuyFood, Feed and DropHunger (snacks saved under users/{uid}/inventory).
+// Gen-AI generated code (Claude, Anthropic). References: REFERENCES.md
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -355,14 +350,14 @@ public class CloudSave : MonoBehaviour
         return worn;
     }
 
-    // Gen-AI (Claude): Ready needs at least a top and a bottom on the buddy
+    // Ready needs at least a top and a bottom on the buddy
     public bool HasBasicOutfit()
     {
         List<WardrobeItemData> worn = WornItems();
         return worn.Exists(i => i.slot == "Top") && worn.Exists(i => i.slot == "Bottom");
     }
 
-    // Gen-AI (Claude): tags that work against each other. Wearing the opposite
+    // tags that work against each other. Wearing the opposite
     // of what the event wants (e.g. Warm boots to a Light beach trip) clashes.
     private static readonly Dictionary<string, string> Opposite = new Dictionary<string, string>
     {
@@ -372,7 +367,7 @@ public class CloudSave : MonoBehaviour
 
     // Ready: 3 stars if every requirement is met, 2 if some, 1 if none.
     // A requirement is met by a worn garment with that tag (or that slot, e.g. "Outer").
-    // Gen-AI (Claude): each piece that clashes with the event takes off a star
+    // each piece that clashes with the event takes off a star
     // (never below 1), so clothes have downsides as well as upsides.
     public int ScoreOutfit(OccasionData occasion, List<string> missing, List<string> clashes = null)
     {
@@ -522,6 +517,42 @@ public class CloudSave : MonoBehaviour
 
         Changed?.Invoke();
         SaveBuddy();
+    }
+
+    // Fetch: coins for the first few rounds each day, plus the best score
+    public const int PaidFetchRoundsPerDay = 3;
+
+    public bool FetchPaysToday()
+    {
+        if (Buddy == null) return false;
+        return Buddy.fetchDay != DateTime.Now.ToString("yyyy-MM-dd") || Buddy.fetchRoundsToday < PaidFetchRoundsPerDay;
+    }
+
+    // Returns the coins actually given (0 once today's paid rounds are used up)
+    public int FinishFetch(int points, out bool newBest)
+    {
+        if (Buddy == null) Buddy = new BuddyStateData();
+        string today = DateTime.Now.ToString("yyyy-MM-dd");
+        if (Buddy.fetchDay != today)
+        {
+            Buddy.fetchDay = today;
+            Buddy.fetchRoundsToday = 0;
+        }
+
+        int coins = 0;
+        if (Buddy.fetchRoundsToday < PaidFetchRoundsPerDay)
+        {
+            Buddy.fetchRoundsToday++;
+            coins = points;
+            Buddy.coins += coins;
+        }
+
+        newBest = points > Buddy.fetchBest;
+        if (newBest) Buddy.fetchBest = points;
+
+        Changed?.Invoke();
+        SaveBuddy();
+        return coins;
     }
 
     // ---------- Food: hunger, shop and feeding ----------

@@ -54,7 +54,7 @@ public class ImageTracker : MonoBehaviour
         foreach (KeyValuePair<TrackableId, ARTrackedImage> lostObj in eventArgs.removed)
         {
             // Card removed for good: hide its content
-            if (lostObj.Value != null && spawnedPrefabs.TryGetValue(lostObj.Value.referenceImage.name, out GameObject content))
+            if (lostObj.Value != null && !string.IsNullOrEmpty(lostObj.Value.referenceImage.name) && spawnedPrefabs.TryGetValue(lostObj.Value.referenceImage.name, out GameObject content))
             {
                 content.transform.SetParent(null);
                 content.SetActive(false);
@@ -64,6 +64,12 @@ public class ImageTracker : MonoBehaviour
 
     void UpdateImage(ARTrackedImage trackedImage)
     {
+        // A card with no content set up (not in Placeable Prefabs): ignore it
+        if (trackedImage == null || string.IsNullOrEmpty(trackedImage.referenceImage.name) || !spawnedPrefabs.ContainsKey(trackedImage.referenceImage.name))
+        {
+            return;
+        }
+
         if(trackedImage != null)
         {
             // Limited = the card is just out of view, so keep its content (and the

@@ -1,12 +1,4 @@
-// Gen-AI-assisted code (Claude, Anthropic) - credited in README.
-// Keeps track of the Style Week (Day 1-5): updates the HUD, shows the
-// "Outfit complete" pop-up after Ready, moves to the next day, and opens
-// the Week Complete screen after Friday. Buttons call these methods
-// through their OnClick events in the Inspector. Each outfit gives coins,
-// Style Points and comfort, saved through CloudSave; the HUD shows the totals
-// and the saved day is restored after logging in.
-// Ready only works once today's event has been rolled (a quick toast says so),
-// and after Friday the Week Complete screen is filled in by WeekSummaryView.
+// Gen-AI assisted code (Claude, Anthropic). References: REFERENCES.md
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
@@ -63,7 +55,7 @@ public class WeekProgress : MonoBehaviour
     [SerializeField]
     private string rollFirstMessage = "Roll today's event on the card first!";
 
-    // Gen-AI (Claude): shown when Ready is pressed without a top and bottom on
+    // shown when Ready is pressed without a top and bottom on
     [SerializeField]
     private string needClothesMessage = "{buddy} can't go out like that! Put on a top and a bottom first.";
 
@@ -182,7 +174,7 @@ public class WeekProgress : MonoBehaviour
             return;
         }
 
-        // Gen-AI (Claude): no going out without a top and a bottom
+        // no going out without a top and a bottom
         if (save != null && save.IsLoaded && !save.HasBasicOutfit())
         {
             AudioManager.PlaySound("nope");
@@ -205,7 +197,7 @@ public class WeekProgress : MonoBehaviour
             stars = save.ScoreOutfit(occasion, missing, clashes);
             string buddy = buddyName;
 
-            // Gen-AI (Claude): the message says what was missing and what clashed
+            // the message says what was missing and what clashed
             string reason = "";
             if (missing.Count > 0) reason += occasion.title + " wanted something " + string.Join(" + ", missing) + ". ";
             if (clashes.Count > 0) reason += string.Join(", ", clashes) + " didn't suit it.";

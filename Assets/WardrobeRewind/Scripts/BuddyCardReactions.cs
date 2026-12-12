@@ -1,22 +1,4 @@
-// The buddy on the Home card notices other cards:
-// - a card appears  -> the buddy turns to face it, hops and says a line
-// - a hanger card is close -> the buddy steps towards it (staying on its own card) and waves
-// - a card leaves   -> "Where did it go?"
-//
-// Adapted from:
-// - School-provided ImageTracker.cs (trackablesChanged subscription, added/updated/removed loop)
-// - Unity AR Foundation docs: AR Tracked Image Manager (trackablesChanged) and
-//   AR Tracked Image (referenceImage.name, trackingState Tracking/Limited)
-//   https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.3/manual/features/image-tracking/artrackedimagemanager.html
-//   https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.1/manual/features/image-tracking/artrackedimage.html
-// - Unity AR Foundation 5.1 docs example: loop over manager.trackables and read each transform.position
-//   https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@5.1/manual/features/image-tracking.html
-// - Andreas Jakl, "2D Image Tracking with AR Foundation" Part 4 (reacting to tracked image changes)
-//   https://andreasjakl.com/2d-image-tracking-with-ar-foundation-part-4
-// - Unity Discussions, "LookAt to only rotate on Y axis" / "Smooth look at"
-//   (flatten direction, Quaternion.LookRotation + Quaternion.Slerp)
-// - Unity Scripting API Vector3.MoveTowards example (step = speed * Time.deltaTime)
-// Assembled with help from Claude (Anthropic).
+// Gen-AI assisted code (Claude, Anthropic). References: REFERENCES.md
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -124,7 +106,7 @@ public class BuddyCardReactions : MonoBehaviour
     {
         if (trackedImage == null) return;
         string cardName = trackedImage.referenceImage.name;
-        if (cardName == homeCardName) return;
+        if (string.IsNullOrEmpty(cardName) || cardName == homeCardName) return;
 
         if (trackedImage.trackingState == TrackingState.Tracking)
         {
@@ -157,16 +139,19 @@ public class BuddyCardReactions : MonoBehaviour
     {
         if (trackedImage == null) return;
         string cardName = trackedImage.referenceImage.name;
-        if (!seenCards.Remove(cardName)) return;
+        if (string.IsNullOrEmpty(cardName) || !seenCards.Remove(cardName)) return;
 
         if (lookTarget == trackedImage.transform) lookTarget = null;
         if (walkTarget == trackedImage.transform) walkTarget = null;
         if (BuddyIsOut()) Say(leaveLine);
     }
 
+    // Fetch turns this off while the buddy runs after the ball
+    public static bool Paused;
+
     private void Update()
     {
-        if (!BuddyIsOut()) return;
+        if (Paused || !BuddyIsOut()) return;
 
         // Move the active buddy itself (the box Animator controls the holder's position)
         Transform mover = ActiveBuddy();
@@ -184,7 +169,7 @@ public class BuddyCardReactions : MonoBehaviour
             foreach (ARTrackedImage trackedImage in trackedImageManager.trackables)
             {
                 string cardName = trackedImage.referenceImage.name;
-                if (!cardName.StartsWith("Hanger_") || trackedImage.trackingState != TrackingState.Tracking) continue;
+                if (string.IsNullOrEmpty(cardName) || !cardName.StartsWith("Hanger_") || trackedImage.trackingState != TrackingState.Tracking) continue;
 
                 float distance = Vector3.Distance(transform.position, trackedImage.transform.position);
                 if (distance < nearDistance)

@@ -1,7 +1,4 @@
-// Gen-AI-assisted code (Claude, Anthropic): connects the Log In and Sign Up screens to
-// FirebaseManager. Put one on each screen, drag in its input fields and status
-// text, and wire its buttons to LogIn / SignUp / PlayAsGuest / ForgotPassword.
-// "On Success" (set in the Inspector) only runs when Firebase says it worked.
+// Gen-AI assisted code (Claude, Anthropic). References: REFERENCES.md
 using System;
 using TMPro;
 using UnityEngine;

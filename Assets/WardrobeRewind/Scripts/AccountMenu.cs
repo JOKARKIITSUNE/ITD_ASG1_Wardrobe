@@ -1,7 +1,4 @@
-// Gen-AI-assisted code (Claude, Anthropic): the Buddy tab's account sheet.
-// Open() shows who is logged in; LogOut() signs them out and resets the buddy.
-// The Log Out button's On Click (set in the Inspector) then hides the HUD
-// and shows the Start screen.
+// Gen-AI assisted code (Claude, Anthropic). References: REFERENCES.md
 using TMPro;
 using UnityEngine;
 

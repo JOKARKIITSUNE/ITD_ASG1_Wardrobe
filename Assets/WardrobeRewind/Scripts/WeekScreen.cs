@@ -1,15 +1,4 @@
-// The Week tab: a scrapbook of this Style Week. One row per day (Mon-Fri) with
-// the event, the stars it got and what happened in that day's story.
-// Finished days are filled in, today is outlined in coral, later days wait.
-// Open() / Close() are wired to buttons in the Inspector.
-//
-// Adapted from these references:
-// - Unity UI manual: Image (colour tint)
-//   https://docs.unity3d.com/Packages/com.unity.ugui@1.0/manual/script-Image.html
-// - TextMeshPro manual
-//   https://docs.unity3d.com/Packages/com.unity.textmeshpro@3.0/manual/index.html
-// - Unity Scripting API: GameObject.SetActive (show / hide the sheet and rows)
-//   https://docs.unity3d.com/ScriptReference/GameObject.SetActive.html
+// Gen-AI generated code (Claude, Anthropic). References: REFERENCES.md
 using System;
 using TMPro;
 using UnityEngine;

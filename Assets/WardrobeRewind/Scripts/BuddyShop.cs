@@ -1,18 +1,4 @@
-// Gen-AI code (Claude, Anthropic): the Snack Shop and "Mochi's Snacks" (Feed)
-// sheets from the Figma mockups (18 Snack Shop, 19/19b/19c Feed).
-// - Shop: buy snacks with coins (coins never buy clothes).
-// - Feed: shows the snacks you own (e.g. Strawberry x5). Tap one, then Feed:
-//   the buddy eats it (BuddyCare hops + says a line), hunger and happiness go up.
-// - Hunger slowly drops while playing (and while away, see CloudSave).
-// All buttons are wired in the Inspector (OnClick -> Buy / Select / FeedSelected ...).
-// Data and saving live in CloudSave (users/{uid}/buddy, /inventory, /purchases).
-//
-// References:
-// - Coddy, "Shop and Inventory" (shop button per item, coins + saved inventory)
-//   https://coddy.tech/learn/unity/building_real_games/shop_and_inventory
-// - StackSkills, "Create a Virtual Pet Game with Unity and C#" (needs bars, food shop,
-//   food restores a stat) https://stackskills.com/courses/627805
-// - Unity Manual: Button OnClick events and CanvasGroup (fading empty snacks)
+// Gen-AI generated code (Claude, Anthropic). References: REFERENCES.md
 using System;
 using System.Collections;
 using TMPro;

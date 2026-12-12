@@ -1,12 +1,4 @@
-// Gen-AI-assisted code (Claude, Anthropic), adapted from these references:
-// - Filling a ScrollRect by instantiating a UI prefab into its Content
-//   (Unity Discussions) https://discussions.unity.com/t/code-that-adds-an-object-to-the-scroll-rect-during-runtime/655612
-//   and the UGUI Scroll View tutorial https://hisimpson1.github.io/unity/tutorial06.html
-// - Instantiate(original, parent) keeps UI scale correct (Unity Scripting API)
-//   https://docs.unity3d.com/ScriptReference/Object.Instantiate.html
-//
-// The Wardrobe tab: every piece the player snapped, by category. Tapping a
-// piece puts it on / takes it off its hanger card (max 3 per category).
+// Gen-AI assisted code (Claude, Anthropic). References: REFERENCES.md
 using System;
 using System.Collections.Generic;
 using TMPro;

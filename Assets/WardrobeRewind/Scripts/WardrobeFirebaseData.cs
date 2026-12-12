@@ -28,6 +28,9 @@ public class BuddyStateData
     public float hunger = 100f;      // drops over real time, food fills it back up
     public int petCoinsToday;        // Pet gives +1 coin, a few times a day
     public string petCoinDay;        // the day petCoinsToday counts for (yyyy-MM-dd)
+    public int fetchBest;            // best Fetch score
+    public int fetchRoundsToday;     // Fetch rounds that paid coins today
+    public string fetchDay;          // the day fetchRoundsToday counts for (yyyy-MM-dd)
     public long updatedAtUtcMs;
 }
 

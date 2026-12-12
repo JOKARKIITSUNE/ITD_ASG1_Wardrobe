@@ -1,8 +1,4 @@
-// Gen-AI code (Claude, Anthropic): the one Wardrobe card. It holds the four
-// hanger setups (Top, Bottom, Outer, Shoes) in the same spot and shows one at
-// a time. Scanning the card shows the type menu; a type button calls Open()
-// (set in the Inspector) and that type's piece pops up; BACK calls ShowMenu().
-// Pieces the buddy is wearing stay visible even when their type is closed.
+// Gen-AI generated code (Claude, Anthropic). References: REFERENCES.md
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
