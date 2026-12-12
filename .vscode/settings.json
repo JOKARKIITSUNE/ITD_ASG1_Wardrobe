@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "ITD_Asg1_Wardrobe.slnx"
+    "dotnet.defaultSolution": "ITD_ASG1_Wardrobe.slnx"
 }

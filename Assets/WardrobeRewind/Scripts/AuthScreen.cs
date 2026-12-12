@@ -9,9 +9,6 @@ using UnityEngine.UI;
 
 public class AuthScreen : MonoBehaviour
 {
-    private static bool restoredSessionHandled;
-    private FirebaseManager subscribedManager;
-
     [SerializeField]
     private TMP_InputField nameInput;          // Sign Up only, can stay empty
 
@@ -40,42 +37,12 @@ public class AuthScreen : MonoBehaviour
 
     public UnityEvent OnSuccess => onSuccess;
 
+    // The log-in page always shows, even if Firebase remembers the last account,
+    // so the player can pick which account to use
     private void OnEnable()
     {
         ShowStatus("", false);
         SetBusy(false);
-        SubscribeToFirebase();
-        if (subscribedManager != null && subscribedManager.HasCompletedAuthInitialization)
-            HandleAuthInitializationCompleted(subscribedManager.InitialUser);
-    }
-
-    private void OnDisable()
-    {
-        if (subscribedManager != null)
-            subscribedManager.AuthInitializationCompleted -= HandleAuthInitializationCompleted;
-        subscribedManager = null;
-    }
-
-    private void SubscribeToFirebase()
-    {
-        if (subscribedManager != null) return;
-        subscribedManager = FirebaseManager.Instance;
-        if (subscribedManager != null)
-            subscribedManager.AuthInitializationCompleted += HandleAuthInitializationCompleted;
-    }
-
-    private void HandleAuthInitializationCompleted(FirebaseUser user)
-    {
-        if (user == null || restoredSessionHandled || !gameObject.activeInHierarchy ||
-            subscribedManager == null || !subscribedManager.IsDatabaseReady)
-            return;
-
-        // Firebase Auth persists the session across app launches. Continue with
-        // that account's cloud save instead of leaving stale scene state visible.
-        restoredSessionHandled = true;
-        SetBusy(false);
-        ShowStatus("Welcome back! Loading your saved progress...", false);
-        onSuccess.Invoke();
     }
 
     public async void LogIn()
