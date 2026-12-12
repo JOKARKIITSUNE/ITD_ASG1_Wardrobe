@@ -1202,11 +1202,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 103198836174028802, guid: 64a24fb9b70f3e84daa934b399b3a1d1, type: 3}
   m_PrefabInstance: {fileID: 25245346}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &25245348 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 245844285100818324, guid: 64a24fb9b70f3e84daa934b399b3a1d1, type: 3}
-  m_PrefabInstance: {fileID: 25245346}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &27327402
 GameObject:
   m_ObjectHideFlags: 0
@@ -13616,7 +13611,6 @@ MonoBehaviour:
   placeablePrefabs:
   - {fileID: 414036267}
   - {fileID: 6557039298423094051, guid: 895478f4c305a0845a7e11cadf8501be, type: 3}
-  - {fileID: 25245348}
   - {fileID: 8616924820643699994, guid: 36ffa7aa87c9744499f89438d4e9c87a, type: 3}
 --- !u!114 &331264289
 MonoBehaviour:
@@ -21826,6 +21820,30 @@ MonoBehaviour:
     far: {fileID: 21300000, guid: 913f4573c2496484d82cc70cdf6e9c5e, type: 3}
     ground: {fileID: 21300000, guid: 641a7a7287adf1f4fac9341e40c37b97, type: 3}
     front: {fileID: 21300000, guid: ea9e5f186818043428963a668aeab09f, type: 3}
+  - id: Office
+    far: {fileID: 21300000, guid: 17921c6dc952ff546b7e52ff91c9b850, type: 3}
+    ground: {fileID: 21300000, guid: 86cff1a3853333f4eaf5cd9989b4e540, type: 3}
+    front: {fileID: 21300000, guid: a27add1b0cc4b244d8b79ba5dd17ac96, type: 3}
+  - id: Restaurant
+    far: {fileID: 21300000, guid: aefae44de81c8144ba7c74d1476a1bbb, type: 3}
+    ground: {fileID: 21300000, guid: b43597a2d2df80340aab9db53b8bb6bf, type: 3}
+    front: {fileID: 21300000, guid: 69e5d4c8f48354a4692c2fc8338e393f, type: 3}
+  - id: Stage
+    far: {fileID: 21300000, guid: 92bdb5c8ac2c3d647b0a39952cebda7d, type: 3}
+    ground: {fileID: 21300000, guid: 4663a88936f555e4c9da37d86b95dfa2, type: 3}
+    front: {fileID: 21300000, guid: 9d2066bb34892744a83ebb62e9f68055, type: 3}
+  - id: Party
+    far: {fileID: 21300000, guid: 0660789e1e3897f47965ca24a6dd4a97, type: 3}
+    ground: {fileID: 21300000, guid: ee605f062be888548941a3b050227dd8, type: 3}
+    front: {fileID: 21300000, guid: 5a6769f6d29c3ac4dbb759a685c41d8c, type: 3}
+  - id: Mountain
+    far: {fileID: 21300000, guid: 4126e329ec2a63e4ea5c92a31df2d25f, type: 3}
+    ground: {fileID: 21300000, guid: b8638b01e1e41a940ace4560bf76fda7, type: 3}
+    front: {fileID: 21300000, guid: a2f8e16626f939947b55531f82e663a5, type: 3}
+  - id: Field
+    far: {fileID: 21300000, guid: 9538ede44d2752947bbe938637985833, type: 3}
+    ground: {fileID: 21300000, guid: aef3e8a7642736a42b3a2e5b66f7e84c, type: 3}
+    front: {fileID: 21300000, guid: 7cbf2bd1089dfd844b505f65578dd699, type: 3}
   buddies:
   - species: Mochi
     walk1: {fileID: 21300000, guid: 9a0f89646d129724e90cc80e97629fb5, type: 3}

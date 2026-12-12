@@ -159,7 +159,7 @@
         "fx": "wind"
       }
     ],
-    "scene": "City"
+    "scene": "Office"
   },
   "dinner_out": {
     "cardId": "dinner_out",
@@ -200,7 +200,7 @@
         "fx": "heat"
       }
     ],
-    "scene": "City"
+    "scene": "Restaurant"
   },
   "beach_trip": {
     "cardId": "beach_trip",
@@ -362,7 +362,7 @@
         "fx": "heat"
       }
     ],
-    "scene": "School"
+    "scene": "Field"
   },
   "hiking_trip": {
     "cardId": "hiking_trip",
@@ -403,7 +403,7 @@
         "fx": "wind"
       }
     ],
-    "scene": "Park"
+    "scene": "Mountain"
   },
   "concert_night": {
     "cardId": "concert_night",
@@ -444,7 +444,7 @@
         "fx": ""
       }
     ],
-    "scene": "City"
+    "scene": "Stage"
   },
   "grad_party": {
     "cardId": "grad_party",
@@ -485,6 +485,6 @@
         "fx": "wind"
       }
     ],
-    "scene": "City"
+    "scene": "Party"
   }
 }
