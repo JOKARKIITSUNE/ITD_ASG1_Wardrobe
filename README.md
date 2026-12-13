@@ -89,7 +89,7 @@ The web app is under `Web/public/`. It has admin sign-in, live Overview, Events,
 4. In Firebase Console, enable the authentication providers used by the app, deploy the rules from `Web/database.rules.json`, and ensure the sample `/occasions` data and authorized `/admins/{uid}` record are present.
 5. Build and run on an ARCore-compatible Android phone. Camera permission, good lighting, and a clearly visible target image are required for image tracking.
 
-### Web admin panel
+### Web admin panel (https://asg1-dda-wardrobe.web.app) email and password in DDA web readme.
 
 1. Use the Firebase project selected by `Web/.firebaserc` and the web configuration in `Web/public/js/firebase-config.js`.
 2. Enable email/password authentication and add the intended admin's UID at `/admins/{uid}` with value `true`.
