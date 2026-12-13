@@ -1,4 +1,4 @@
-// Gen-AI generated code (Claude, Anthropic). References: REFERENCES.md
+// Gen-AI Assisted code (Claude, Anthropic). References: REFERENCES.md
 using System;
 using TMPro;
 using UnityEngine;

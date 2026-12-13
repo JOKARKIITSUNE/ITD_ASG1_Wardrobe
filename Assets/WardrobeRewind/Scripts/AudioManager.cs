@@ -1,25 +1,3 @@
-// Adapted from these references:
-// - "Introduction to AUDIO in Unity" (Brackeys): a Sound list with a name,
-//   clip and volume, and one AudioManager that plays sounds by name
-//   https://www.youtube.com/watch?v=6OT43pvUyfY
-// - AudioSource.PlayOneShot (Unity Scripting API): several short sounds on one source
-//   https://docs.unity3d.com/ScriptReference/AudioSource.PlayOneShot.html
-// - Button.onClick / UnityEvent.AddListener (Unity Scripting API)
-//   https://docs.unity3d.com/ScriptReference/Events.UnityEvent.AddListener.html
-// - XR Interaction Toolkit selectEntered / selectExited events (Unity XRI docs)
-//   https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.0/manual/interactable-events.html
-// - AudioListener.volume (Unity Scripting API): one master volume for everything
-//   https://docs.unity3d.com/ScriptReference/AudioListener-volume.html
-// - PlayerPrefs (Unity Scripting API): keeps the volume settings between sessions
-//   https://docs.unity3d.com/ScriptReference/PlayerPrefs.html
-//
-// Plays the background music and every sound effect. Sounds are set up in the
-// Inspector (name + clips + volume). Every button gets a click sound by itself:
-// Button Rules pick a different sound by the button's name (empty = the
-// button's own script plays its sound). Putting clothes on / taking them off
-// and picking a garment up also make a sound. Other scripts call
-// AudioManager.PlaySound("name"), and Inspector events can call Play("name").
-// Each sound belongs to a channel (Sound Effects, Buttons or Buddy). The
 // Settings page sets Master / Music / channel volumes and Mute, saved on the phone.
 using System;
 using System.Collections;

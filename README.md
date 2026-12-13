@@ -1,3 +1,7 @@
+# ITD x DDA ASG 1
+
+# Project by: Muhammad Zakir, Joshua Loke
+
 # Wardrobe Rewind
 
 Wardrobe Rewind is a mobile AR style-care game. Players raise a buddy, scan printed cards, dress the buddy in garments inspired by their own wardrobe, and complete a five-day Style Week.

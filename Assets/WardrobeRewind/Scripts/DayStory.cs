@@ -1,17 +1,8 @@
 // After Ready, the buddy's day plays out as three short story cards
 // (Morning -> Midday twist -> Evening) before the recap pop-up.
 // The midday twist checks one tag on the outfit (e.g. "Scorching sun!" wants
-// something Light). Wearing it raises one of the buddy's needs, not wearing it
-// lowers it. Tap the screen to finish the text or go to the next card.
+// something Light). Wearing it raises one of the buddy's needs, not wearing it lowers it. Tap the screen to finish the text or go to the next card.
 // The lines come from the event in /occasions (morning, twists, evening).
-//
-// Adapted from these references:
-// - TextMesh Pro example script "TextConsoleSimulator" (reveal text by raising maxVisibleCharacters)
-// - Game Dev Beginner, "How to create a typewriter text effect in Unity"
-//   https://gamedevbeginner.com/how-to-create-a-typewriter-text-effect-in-unity/
-// - Unity Manual: Coroutines (yield return null, WaitForSeconds, StopCoroutine)
-//   https://docs.unity3d.com/Manual/Coroutines.html
-// - Unity Scripting API: Animator.SetTrigger, Random.Range, Mathf.Sin
 using System;
 using System.Collections;
 using TMPro;

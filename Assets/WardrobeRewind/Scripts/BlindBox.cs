@@ -1,6 +1,5 @@
 // Blind box: when the box opens, picks 1 of the 3 buddies at random
-// (1/3 chance each), shows only that buddy and remembers the pick so
-// through an Animation Event.
+// (1/3 chance each)
 // Gen-AI assisted code (Claude, Anthropic): saving the pick to the account. References: REFERENCES.md
 using UnityEngine;
 using TMPro;

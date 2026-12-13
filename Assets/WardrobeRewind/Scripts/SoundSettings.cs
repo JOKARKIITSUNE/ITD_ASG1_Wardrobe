@@ -1,13 +1,3 @@
-// Adapted from these references:
-// - "Add toggles and sliders" (Unity Learn): a Slider's On Value Changed event
-//   drives the volume, and the slider starts at the current volume
-//   https://learn.unity.com/tutorial/add-toggles-and-sliders-1
-// - "How to Work with Audio Mixers and Volume Settings in Unity" (GameDev Academy):
-//   separate Master / Music / SFX sliders, loaded back from PlayerPrefs
-//   https://gamedevacademy.org/unity-audio-settings-tutorial/
-// - Slider.SetValueWithoutNotify (Unity Scripting API)
-//   https://docs.unity3d.com/Packages/com.unity.ugui@2.0/api/UnityEngine.UI.Slider.html
-//
 // The Sound settings sheet. Each slider's On Value Changed (set in the Inspector)
 // calls SetMaster / SetMusic / SetEffects / SetButtons / SetBuddy. Moving a
 // slider plays a little sample from that channel so you can hear the level.
